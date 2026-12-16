@@ -24,7 +24,7 @@ with open(tpl_path) as f:
 
 html = html.replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":")))
 
-out = os.path.join(ROOT, "docs", "index.html")
+out = os.path.join(ROOT, "docs", "demo.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w") as f:
     f.write(html)

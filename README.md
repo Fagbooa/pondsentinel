@@ -35,6 +35,20 @@ What the current code honestly demonstrates:
 - a simulated gradual decline escalates from inspect to sample, and the pond
   does not quietly get re-learned as normal while it is still declining
 
+One run can be lucky, so the season is repeated with 200 random seeds
+(`tools/seed_sweep.py`, results in `examples/seed_sweep.json`):
+
+| In simulation, 200 seeds | Result |
+|---|---|
+| Oxygen crash reported as a water problem | 200 of 200 |
+| Oxygen crash that could be heard in the sound alone | 133 of 200 |
+| Decline raised an alert before the day a farmer is assumed to notice | 200 of 200 |
+| Healthy ponds with at least one false disease alert in 52 days | 50 of 200 |
+| Healthy ponds wrongly told to take samples in 52 days | 10 of 200 |
+
+The last two rows are too high to ignore and are the next thing to improve. The
+second row is why the oxygen reading cannot simply be dropped.
+
 What it does not demonstrate: that real diseased ponds sound like this, what
 the real false-alarm rate is, or how much warning this would really give.
 Those are empirical questions. Answering them is what the pilot is for.
@@ -58,31 +72,11 @@ earthen pond behind a compound in Oyo State.
 
 ## How it works
 
-```
-   ┌─ LAYER 1 ────────────────────────────────────────────────┐
-   │  piezo hydrophone + DO/temp/pH/ammonia                     │
-   │          ↓                                                 │
-   │  9 interpretable acoustic features per recording           │
-   │          ↓                                                 │
-   │  per-pond, per-time-of-day robust baseline                 │
-   │          ↓                                                 │
-   │  water chemistry checked FIRST — can explain away a        │
-   │  quiet pond, or raise its own urgent alert                 │
-   │          ↓                                                 │
-   │  sustained + unexplained  →  SMS to farmer, with a         │
-   │                              question back                 │
-   └────────────────────────────┬───────────────────────────────┘
-                                │  alert
-   ┌─ LAYER 2 ──────────────────▼───────────────────────────────┐
-   │  targeted qPCR panel. Answer to the farmer in 72 hours.    │
-   └────────────────────────────┬───────────────────────────────┘
-                                │  monthly, regardless of alerts
-   ┌─ LAYER 3 ──────────────────▼───────────────────────────────┐
-   │  nanopore metagenomics: unexpected pathogens, co-infection,│
-   │  resistance genes — and the ground truth that scores       │
-   │  Layer 1's alerts honestly                                 │
-   └────────────────────────────────────────────────────────────┘
-```
+![PondSentinel architecture](docs/architecture.svg)
+
+Solid boxes run today on simulated input. Dashed boxes are designed and not yet
+built. [ARCHITECTURE.md](ARCHITECTURE.md) explains each part, what can fail and
+what happens when it does.
 
 **It screens. It does not diagnose.** There is no established acoustic
 signature of a sick fish and this project does not claim one. What changes
@@ -109,7 +103,7 @@ the standard failure of anomaly detection on a slowly degrading system, and
 ### Every alert asks a question
 
 ```
-PondSentinel OY-01: the pond sounds quieter than normal for this time of day
+PondSentinel OY-01: the pond sounds different from normal for this time of day
 and the water tests are fine. Walk the pond and look at the fish. Do not treat
 yet. Any dead fish or fish not eating? Reply 1 yes 2 no.
 ```
@@ -123,14 +117,37 @@ that does not ask anything is a broadcast, and this is not a broadcast system.
 ## Run it
 
 ```bash
-git clone <this repo> && cd pondsentinel
-pip install numpy scipy matplotlib
-python run_demo.py --write
-python tests/test_pipeline.py
+git clone https://github.com/Fagbooa/pondsentinel.git && cd pondsentinel
+pip install numpy scipy
+python -m pondsentinel demo --serve
 ```
 
-About ten seconds for the demo, thirty for the tests. `examples/` then holds
-four synthetic WAV clips, the full run as JSON, and a timeline figure.
+That builds a simulated 21-day season in its own database and opens a dashboard
+at the address it prints, on your computer only. Everything in it is labelled
+simulated.
+
+![The dashboard on a simulated pond](docs/dashboard.png)
+
+With a real recording and whatever water readings you have:
+
+```bash
+python -m pondsentinel init
+python -m pondsentinel add-pond OY-01 --language yo
+python -m pondsentinel ingest OY-01 clip_A.wav --do 5.8 --temp 27 --ph 7.3 --tan 0.4
+python -m pondsentinel reply --pond OY-01 "2"
+python -m pondsentinel status
+```
+
+Leave out `--do` if oxygen was not measured. The system then says it does not
+know, instead of assuming the water is fine. SMS messages are written to an
+outbox and never sent: no provider is connected yet.
+
+| Command | What it does |
+|---|---|
+| `python run_demo.py` | prints every alert of the simulated season |
+| `python tools/seed_sweep.py` | repeats the season over many random seeds |
+| `python tools/build_site.py` | rebuilds the public site in `docs/` from a real run |
+| `python -m pytest tests/` | runs the tests |
 
 Dependencies are numpy and scipy only (matplotlib for the figure). No deep
 learning stack — the node has to run this on a battery-powered board with no
@@ -183,11 +200,13 @@ charter promises. Farmers are told that before they sign, not after.
 ## Repository
 
 ```
-pondsentinel/     features · baseline · water · alert · pipeline · simulate
+pondsentinel/     engine: features, baseline, water, alert, pipeline, simulate
+                  app: store, service, sms, cli, server
 tests/            properties that matter in the field, not coverage
 hardware/         bill of materials, ~USD 193/node, and the DO cost problem
 protocols/        Layer 2 and 3 scope, and what must be verified first
 governance/       draft data charter for farmers to argue with
+docs/             public site and architecture diagram (GitHub Pages serves this)
 field/            how to make the first real recording with parts on a bench
 examples/         output of the demo run
 ```

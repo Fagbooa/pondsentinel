@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PondSentinel technical notes</title>
+<meta name="claude:search" content="Technical notes for PondSentinel, an open prototype for early warning of fish disease in smallholder ponds. An interactive chart shows 21 simulated days and lets the reader switch the water-chemistry check on and off. Includes the architecture diagram, design decisions and the conditions that would prove the approach wrong.">
+<style>
+  :root{
+    --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+    --grid:#e7e7e7; --axis:#c2c2c2; --rule:rgba(11,11,11,.10);
+    --water:#257de0; --inspect:#f18a59; --sample:#dc3c3d; --normal:#b4bcc4;
+    --accent:#0f4a96;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+      --grid:#303030; --axis:#474747; --rule:rgba(255,255,255,.10);
+      --water:#338ced; --inspect:#f18a59; --sample:#dc3c3d; --normal:#5b6670;
+      --accent:#84b9f3;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px 96px}
+  header{padding:72px 0 8px;border-bottom:1px solid var(--rule)}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:650}
+  .tag{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 20px;font-weight:600}
+  .lede{font-size:19px;color:var(--ink);max-width:62ch;margin:0 0 26px}
+  .lede b{font-weight:620}
+  h2{font-size:25px;letter-spacing:-.015em;margin:56px 0 14px;font-weight:620}
+  h3{font-size:17px;margin:30px 0 8px;font-weight:620}
+  p{max-width:68ch;margin:0 0 16px}
+  a{color:var(--accent)}
+  .status{
+    display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;
+  }
+  .pill{
+    font-size:13px;font-weight:600;padding:5px 12px;border-radius:100px;
+    border:1px solid var(--rule);background:var(--surface);color:var(--ink2);
+  }
+  .pill.live{color:#006c10;border-color:rgba(10,172,35,.35)}
+  .pill.no{color:var(--sample);border-color:rgba(220,60,61,.35)}
+  .note{
+    background:var(--surface);border:1px solid var(--rule);
+    border-left:3px solid var(--sample);
+    padding:18px 22px;border-radius:4px;margin:26px 0;
+  }
+  .note p:last-child{margin-bottom:0}
+  .note strong{font-weight:650}
+  figure{margin:28px 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px 18px 14px}
+  figcaption{font-size:13.5px;color:var(--ink2);margin-top:12px;max-width:none}
+  .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .ctl button{
+    font:inherit;font-size:13.5px;font-weight:580;cursor:pointer;
+    padding:7px 14px;border-radius:100px;border:1px solid var(--rule);
+    background:transparent;color:var(--ink2);transition:.12s;
+  }
+  .ctl button:hover{border-color:var(--axis)}
+  .ctl button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 2px;font-size:13px;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .chart{position:relative}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+    background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.5;
+    padding:8px 11px;border-radius:5px;white-space:nowrap;z-index:5;
+    transform:translate(-50%,-115%);
+  }
+  .tip b{font-weight:650}
+  .verdict{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+    border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:18px 0 0;
+  }
+  .verdict div{background:var(--surface);padding:14px 16px}
+  .verdict dt{font-size:12.5px;color:var(--ink2);margin:0 0 3px;font-weight:600}
+  .verdict dd{margin:0;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+  .verdict dd small{font-size:13px;font-weight:500;color:var(--ink2)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:14px 0}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+  th{color:var(--ink2);font-weight:600;font-size:12.5px}
+  .sms{
+    background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+    padding:4px 20px 20px;margin:22px 0;
+  }
+  .sms pre{
+    font:inherit;font-size:14.5px;white-space:pre-wrap;margin:0;
+    background:var(--plane);padding:15px 17px;border-radius:5px;
+    border-left:3px solid var(--sample);
+  }
+  .sms pre.w{border-left-color:var(--water)}
+  .sms pre.i{border-left-color:var(--inspect)}
+  .flow{
+    font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+    padding:20px;overflow-x:auto;color:var(--ink);white-space:pre;margin:22px 0;
+  }
+  ul{max-width:68ch;padding-left:22px}
+  li{margin:0 0 9px}
+  footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media(max-width:600px){.verdict{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="tag"><a href="index.html">PondSentinel home</a></p>
+  <h1>Technical notes</h1>
+  <p class="lede">A pond that has gone quiet is telling you something. PondSentinel listens to earthen catfish ponds, learns what <b>each individual pond</b> normally sounds like at each hour, and raises an alert when one stops sounding like itself. It then uses molecular diagnostics to find out why.</p>
+  <div class="status">
+    <span class="pill live">Layer 1 pipeline runs end to end</span>
+    <span class="pill no">No pond recorded yet</span>
+    <span class="pill">MIT · CC BY 4.0</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><strong>Read this before any number below.</strong> Every figure on this page comes from a synthetic signal generator, not from a recording. No pond has been recorded yet.</p>
+  <p>What this page honestly shows: the pipeline runs end to end, a per-pond per-hour baseline does not mistake the daily feeding rhythm for an anomaly, and checking water chemistry first changes which alert a farmer receives. What it does not show: that real sick ponds sound like this, the real false-alarm rate, or the real lead time. Those are empirical questions, and the pilot exists to answer them.</p>
+</div>
+
+<h2>The decision that matters most</h2>
+<p>A pond that has gone quiet has usually not gone sick. Far more often the dissolved oxygen has fallen, or the water turned over after rain. Fish respond to all of these by moving and feeding less, which is the same change a disease produces.</p>
+<p>So PondSentinel reads the chemistry <b>before</b> it calls anything biological. Switch the gate off below and watch what the farmer receives on day 9.</p>
+
+<figure>
+  <div class="ctl" role="group" aria-label="Water chemistry gate">
+    <button id="b-on"  aria-pressed="true">Water chemistry checked first (as designed)</button>
+    <button id="b-off" aria-pressed="false">Acoustics alone (ablation)</button>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--normal)"></i>Normal</span>
+    <span><i style="background:var(--water)"></i>Water: aerate now</span>
+    <span><i style="background:var(--inspect)"></i>Unexplained: inspect</span>
+    <span><i style="background:var(--sample)"></i>Sustained: sample now</span>
+  </div>
+  <div class="chart">
+    <svg id="svg" viewBox="0 0 860 330" role="img" aria-labelledby="ct"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+  <dl class="verdict" id="verdict"></dl>
+  <figcaption id="ct">Deviation of each recording from its own pond's baseline for that hour of day, over 21 simulated days. Four recordings a day. This is one run: across 200 simulated healthy ponds, 50 had at least one false disease alert in 52 days. The sawtooth is the daily feeding rhythm, which the hourly baseline absorbs rather than flagging.</figcaption>
+  <div class="ctl" style="margin-top:14px">
+    <button id="b-tbl" aria-pressed="false">Show as table</button>
+  </div>
+  <div id="tblwrap" hidden></div>
+</figure>
+
+<p id="readout"></p>
+
+<h2>What the farmer actually receives</h2>
+<p>On a feature phone, over 2G, in the language they use. Every alert ends with a question, because the reply is a training label the system could not get any other way, and a farmer who answers is a participant in the model rather than its subject.</p>
+
+<p>The messages themselves, in all three languages, are on the <a href="index.html#season">season replay</a>.</p>
+
+<p>The Yoruba carries no tone marks on purpose. One character outside the GSM 7-bit alphabet pushes an SMS from 160 characters to 70, so accented Yoruba would cost three segments where unaccented costs one, on every alert, to every farmer, forever. The farmer advisory group decides that trade-off themselves; if they want the tone marks, the project pays for the segments.</p>
+
+<h2>Three layers</h2>
+<figure style="overflow-x:auto"><img src="architecture.svg" width="1240" height="760" style="width:100%;height:auto;min-width:760px" alt="Architecture: sound and water are read at the pond, water is checked first, the farmer gets an SMS and replies, and a laboratory confirms the cause."></figure>
+
+<p><b>It screens. It does not diagnose.</b> There is no established acoustic signature of a sick fish and this project does not claim one. What changes measurably is behaviour, and behaviour changes for many reasons, which is exactly why Layer 1 never stands alone.</p>
+
+<h2>Three design decisions worth arguing about</h2>
+<ul>
+  <li><b>Every pond is its own reference.</b> No population model, no cross-farm threshold. A pond beside a road with a paddle aerator and a quiet pond behind a compound share almost nothing acoustically.</li>
+  <li><b>Comparisons are hour against hour.</b> Compare 06:00 against a daily average and the dawn feed is an anomaly every morning, forever.</li>
+  <li><b>Flagged recordings never join the baseline.</b> A rolling window that absorbs an ongoing outbreak will declare a sick pond normal within a fortnight. There is a test that fails if this is reintroduced.</li>
+</ul>
+
+<h2>What would show this is wrong</h2>
+<p>Stated in advance, so the pilot can be judged against them rather than around them.</p>
+<ul>
+  <li>Real pond audio is dominated by generators, rain, boreholes and roads to the point that behavioural features cannot be recovered.</li>
+  <li>Feeding decline is not detectable before visible clinical signs, making the lead time zero.</li>
+  <li>The false-alarm rate is high enough that farmers stop reading alerts, measured by whether they keep replying, not by asking whether they like it.</li>
+  <li>Farmers do not want it. A system nobody switches on has failed regardless of its ROC curve.</li>
+</ul>
+<p>Results get published either way. A negative result on open hardware and open protocols is still worth more to the next team than silence.</p>
+
+<h2>Why farmer-owned is load-bearing</h2>
+<p>Not a value statement bolted onto a technical project. Raw audio stays at the pond unless the farmer sends it, which makes central model training harder and is accepted because pond-bank audio carries conversation. Features are interpretable rather than learned embeddings (worse on a benchmark, auditable by a co-operative). Disease findings are never published against a named farm, because a public map of which farms had an outbreak would depress exactly those farmers' prices.</p>
+<p>The draft data charter states, before any farmer signs, that Nigerian law may compel reporting of notifiable disease regardless of what the charter promises. A farmer who discovers that after an outbreak would conclude the project was surveillance wearing a service's clothes.</p>
+
+<footer>
+  <p><b>PondSentinel v0.1</b>, led by Prof. Olusegun A. Fagbohun, Central Veterinary Research Laboratory, University of Ibadan.</p>
+  <p>Collaborators wanted on embedded audio capture, on-device inference, and low-cost dissolved-oxygen sensing. Fisheries researchers with real pond recordings, especially of ponds that later turned out to be sick, please get in touch.</p>
+</footer>
+
+</div>
+
+<script>
+const DATA = {"ablation":{"warning":"SIMULATED INPUT. See pondsentinel/simulate.py for what this does and does not show.","scenario":{"learning_days":8,"oxygen_crash_day":9,"decline_days":[13,18],"unaided_notice_day":18},"with_water_gate":{"rows":[{"day":0,"hour":3,"t":0.125,"score":0.0,"level":"green","notify":false,"do":4.08,"note":"","driver":null},{"day":0,"hour":9,"t":0.375,"score":0.0,"level":"green","notify":false,"do":6.03,"note":"","driver":null},{"day":0,"hour":15,"t":0.625,"score":0.0,"level":"green","notify":false,"do":7.58,"note":"","driver":null},{"day":0,"hour":21,"t":0.875,"score":0.0,"level":"green","notify":false,"do":5.39,"note":"","driver":null},{"day":1,"hour":3,"t":1.125,"score":0.0,"level":"green","notify":false,"do":4.48,"note":"","driver":null},{"day":1,"hour":9,"t":1.375,"score":0.0,"level":"green","notify":false,"do":6.32,"note":"","driver":null},{"day":1,"hour":15,"t":1.625,"score":0.0,"level":"green","notify":false,"do":7.39,"note":"","driver":null},{"day":1,"hour":21,"t":1.875,"score":0.0,"level":"green","notify":false,"do":5.45,"note":"","driver":null},{"day":2,"hour":3,"t":2.125,"score":0.0,"level":"green","notify":false,"do":4.14,"note":"","driver":null},{"day":2,"hour":9,"t":2.375,"score":0.0,"level":"green","notify":false,"do":6.41,"note":"","driver":null},{"day":2,"hour":15,"t":2.625,"score":0.0,"level":"green","notify":false,"do":7.37,"note":"","driver":null},{"day":2,"hour":21,"t":2.875,"score":0.0,"level":"green","notify":false,"do":4.99,"note":"","driver":null},{"day":3,"hour":3,"t":3.125,"score":0.0,"level":"green","notify":false,"do":4.32,"note":"","driver":null},{"day":3,"hour":9,"t":3.375,"score":0.0,"level":"green","notify":false,"do":5.97,"note":"","driver":null},{"day":3,"hour":15,"t":3.625,"score":0.0,"level":"green","notify":false,"do":6.97,"note":"","driver":null},{"day":3,"hour":21,"t":3.875,"score":0.0,"level":"green","notify":false,"do":5.16,"note":"","driver":null},{"day":4,"hour":3,"t":4.125,"score":0.0,"level":"green","notify":false,"do":3.82,"note":"","driver":null},{"day":4,"hour":9,"t":4.375,"score":0.0,"level":"green","notify":false,"do":5.91,"note":"","driver":null},{"day":4,"hour":15,"t":4.625,"score":0.0,"level":"green","notify":false,"do":7.4,"note":"","driver":null},{"day":4,"hour":21,"t":4.875,"score":0.0,"level":"green","notify":false,"do":5.63,"note":"","driver":null},{"day":5,"hour":3,"t":5.125,"score":0.405,"level":"green","notify":false,"do":4.67,"note":"","driver":null},{"day":5,"hour":9,"t":5.375,"score":0.748,"level":"green","notify":false,"do":5.59,"note":"","driver":null},{"day":5,"hour":15,"t":5.625,"score":0.228,"level":"green","notify":false,"do":7.34,"note":"","driver":null},{"day":5,"hour":21,"t":5.875,"score":0.528,"level":"green","notify":false,"do":5.4,"note":"","driver":null},{"day":6,"hour":3,"t":6.125,"score":0.819,"level":"green","notify":false,"do":4.24,"note":"","driver":null},{"day":6,"hour":9,"t":6.375,"score":0.602,"level":"green","notify":false,"do":6.11,"note":"","driver":null},{"day":6,"hour":15,"t":6.625,"score":0.785,"level":"green","notify":false,"do":7.14,"note":"","driver":null},{"day":6,"hour":21,"t":6.875,"score":0.442,"level":"green","notify":false,"do":5.66,"note":"","driver":null},{"day":7,"hour":3,"t":7.125,"score":0.312,"level":"green","notify":false,"do":4.58,"note":"","driver":null},{"day":7,"hour":9,"t":7.375,"score":2.801,"level":"green","notify":false,"do":5.61,"note":"","driver":null},{"day":7,"hour":15,"t":7.625,"score":1.46,"level":"green","notify":false,"do":7.01,"note":"","driver":null},{"day":7,"hour":21,"t":7.875,"score":0.098,"level":"green","notify":false,"do":4.94,"note":"","driver":null},{"day":8,"hour":3,"t":8.125,"score":1.428,"level":"green","notify":false,"do":3.68,"note":"","driver":"transient_rate"},{"day":8,"hour":9,"t":8.375,"score":0.75,"level":"green","notify":false,"do":6.29,"note":"","driver":"transient_rate"},{"day":8,"hour":15,"t":8.625,"score":0.671,"level":"green","notify":false,"do":7.55,"note":"","driver":null},{"day":8,"hour":21,"t":8.875,"score":0.571,"level":"green","notify":false,"do":5.67,"note":"","driver":null},{"day":9,"hour":3,"t":9.125,"score":2.609,"level":"amber_water","notify":true,"do":1.2,"note":"simulated dissolved-oxygen crash","driver":"transient_rate"},{"day":9,"hour":9,"t":9.375,"score":0.132,"level":"green","notify":false,"do":6.0,"note":"simulated dissolved-oxygen crash","driver":null},{"day":9,"hour":15,"t":9.625,"score":1.215,"level":"green","notify":false,"do":7.26,"note":"simulated dissolved-oxygen crash","driver":"spectral_centroid"},{"day":9,"hour":21,"t":9.875,"score":1.331,"level":"green","notify":false,"do":5.58,"note":"simulated dissolved-oxygen crash","driver":"motion_ratio"},{"day":10,"hour":3,"t":10.125,"score":0.509,"level":"green","notify":false,"do":4.7,"note":"","driver":null},{"day":10,"hour":9,"t":10.375,"score":0.431,"level":"green","notify":false,"do":6.38,"note":"","driver":null},{"day":10,"hour":15,"t":10.625,"score":1.208,"level":"green","notify":false,"do":7.53,"note":"","driver":"spectral_flatness"},{"day":10,"hour":21,"t":10.875,"score":0.576,"level":"green","notify":false,"do":5.48,"note":"","driver":null},{"day":11,"hour":3,"t":11.125,"score":0.625,"level":"green","notify":false,"do":4.87,"note":"","driver":null},{"day":11,"hour":9,"t":11.375,"score":0.708,"level":"green","notify":false,"do":5.79,"note":"","driver":null},{"day":11,"hour":15,"t":11.625,"score":0.555,"level":"green","notify":false,"do":7.44,"note":"","driver":null},{"day":11,"hour":21,"t":11.875,"score":1.933,"level":"green","notify":false,"do":5.12,"note":"","driver":"motion_ratio"},{"day":12,"hour":3,"t":12.125,"score":0.165,"level":"green","notify":false,"do":4.35,"note":"","driver":null},{"day":12,"hour":9,"t":12.375,"score":0.377,"level":"green","notify":false,"do":5.78,"note":"","driver":null},{"day":12,"hour":15,"t":12.625,"score":1.125,"level":"green","notify":false,"do":7.16,"note":"","driver":"spectral_flatness"},{"day":12,"hour":21,"t":12.875,"score":0.411,"level":"green","notify":false,"do":5.31,"note":"","driver":null},{"day":13,"hour":3,"t":13.125,"score":2.171,"level":"green","notify":false,"do":4.01,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":13,"hour":9,"t":13.375,"score":2.483,"level":"green","notify":false,"do":6.41,"note":"simulated feeding decline, water normal","driver":"spectral_flatness"},{"day":13,"hour":15,"t":13.625,"score":1.22,"level":"green","notify":false,"do":7.91,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":13,"hour":21,"t":13.875,"score":0.676,"level":"green","notify":false,"do":5.44,"note":"simulated feeding decline, water normal","driver":null},{"day":14,"hour":3,"t":14.125,"score":1.979,"level":"green","notify":false,"do":4.21,"note":"simulated feeding decline, water normal","driver":"activity_duty"},{"day":14,"hour":9,"t":14.375,"score":0.493,"level":"green","notify":false,"do":6.11,"note":"simulated feeding decline, water normal","driver":null},{"day":14,"hour":15,"t":14.625,"score":1.912,"level":"green","notify":false,"do":7.63,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":14,"hour":21,"t":14.875,"score":0.207,"level":"green","notify":false,"do":5.13,"note":"simulated feeding decline, water normal","driver":null},{"day":15,"hour":3,"t":15.125,"score":1.882,"level":"green","notify":false,"do":4.38,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":15,"hour":9,"t":15.375,"score":1.498,"level":"green","notify":false,"do":6.02,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":15,"hour":15,"t":15.625,"score":0.717,"level":"green","notify":false,"do":7.14,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":15,"hour":21,"t":15.875,"score":1.733,"level":"green","notify":false,"do":4.57,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":3,"t":16.125,"score":1.108,"level":"green","notify":false,"do":4.0,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":9,"t":16.375,"score":4.076,"level":"green","notify":false,"do":6.5,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":15,"t":16.625,"score":4.115,"level":"amber_bio","notify":true,"do":7.8,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":21,"t":16.875,"score":2.579,"level":"amber_bio","notify":false,"do":5.15,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":17,"hour":3,"t":17.125,"score":1.091,"level":"green","notify":false,"do":4.4,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":17,"hour":9,"t":17.375,"score":4.196,"level":"amber_bio","notify":false,"do":5.81,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":17,"hour":15,"t":17.625,"score":4.114,"level":"amber_bio","notify":true,"do":7.48,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":17,"hour":21,"t":17.875,"score":2.653,"level":"amber_bio","notify":false,"do":5.38,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":18,"hour":3,"t":18.125,"score":1.066,"level":"green","notify":false,"do":3.94,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":9,"t":18.375,"score":4.233,"level":"red_bio","notify":true,"do":5.55,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":15,"t":18.625,"score":4.007,"level":"red_bio","notify":false,"do":7.94,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":21,"t":18.875,"score":3.153,"level":"red_bio","notify":false,"do":5.28,"note":"simulated day a farmer would notice unaided","driver":"motion_ratio"},{"day":19,"hour":3,"t":19.125,"score":1.001,"level":"green","notify":false,"do":4.68,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":9,"t":19.375,"score":2.604,"level":"red_bio","notify":true,"do":6.18,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":15,"t":19.625,"score":2.921,"level":"red_bio","notify":false,"do":7.35,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":21,"t":19.875,"score":2.421,"level":"green","notify":false,"do":5.61,"note":"simulated established outbreak","driver":"motion_ratio"},{"day":20,"hour":3,"t":20.125,"score":0.984,"level":"green","notify":false,"do":3.7,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":9,"t":20.375,"score":3.456,"level":"red_bio","notify":true,"do":5.51,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":15,"t":20.625,"score":3.511,"level":"red_bio","notify":false,"do":7.94,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":21,"t":20.875,"score":2.793,"level":"red_bio","notify":false,"do":5.32,"note":"simulated established outbreak","driver":"transient_rate"}],"summary":{"bio_alerts":13,"false_bio_alerts_healthy_period":0,"first_bio_alert_day":16,"water_alerts":1}},"without_water_gate":{"rows":[{"day":0,"hour":3,"t":0.125,"score":0.0,"level":"green","notify":false,"do":4.08,"note":"","driver":null},{"day":0,"hour":9,"t":0.375,"score":0.0,"level":"green","notify":false,"do":6.03,"note":"","driver":null},{"day":0,"hour":15,"t":0.625,"score":0.0,"level":"green","notify":false,"do":7.58,"note":"","driver":null},{"day":0,"hour":21,"t":0.875,"score":0.0,"level":"green","notify":false,"do":5.39,"note":"","driver":null},{"day":1,"hour":3,"t":1.125,"score":0.0,"level":"green","notify":false,"do":4.48,"note":"","driver":null},{"day":1,"hour":9,"t":1.375,"score":0.0,"level":"green","notify":false,"do":6.32,"note":"","driver":null},{"day":1,"hour":15,"t":1.625,"score":0.0,"level":"green","notify":false,"do":7.39,"note":"","driver":null},{"day":1,"hour":21,"t":1.875,"score":0.0,"level":"green","notify":false,"do":5.45,"note":"","driver":null},{"day":2,"hour":3,"t":2.125,"score":0.0,"level":"green","notify":false,"do":4.14,"note":"","driver":null},{"day":2,"hour":9,"t":2.375,"score":0.0,"level":"green","notify":false,"do":6.41,"note":"","driver":null},{"day":2,"hour":15,"t":2.625,"score":0.0,"level":"green","notify":false,"do":7.37,"note":"","driver":null},{"day":2,"hour":21,"t":2.875,"score":0.0,"level":"green","notify":false,"do":4.99,"note":"","driver":null},{"day":3,"hour":3,"t":3.125,"score":0.0,"level":"green","notify":false,"do":4.32,"note":"","driver":null},{"day":3,"hour":9,"t":3.375,"score":0.0,"level":"green","notify":false,"do":5.97,"note":"","driver":null},{"day":3,"hour":15,"t":3.625,"score":0.0,"level":"green","notify":false,"do":6.97,"note":"","driver":null},{"day":3,"hour":21,"t":3.875,"score":0.0,"level":"green","notify":false,"do":5.16,"note":"","driver":null},{"day":4,"hour":3,"t":4.125,"score":0.0,"level":"green","notify":false,"do":3.82,"note":"","driver":null},{"day":4,"hour":9,"t":4.375,"score":0.0,"level":"green","notify":false,"do":5.91,"note":"","driver":null},{"day":4,"hour":15,"t":4.625,"score":0.0,"level":"green","notify":false,"do":7.4,"note":"","driver":null},{"day":4,"hour":21,"t":4.875,"score":0.0,"level":"green","notify":false,"do":5.63,"note":"","driver":null},{"day":5,"hour":3,"t":5.125,"score":0.405,"level":"green","notify":false,"do":4.67,"note":"","driver":null},{"day":5,"hour":9,"t":5.375,"score":0.748,"level":"green","notify":false,"do":5.59,"note":"","driver":null},{"day":5,"hour":15,"t":5.625,"score":0.228,"level":"green","notify":false,"do":7.34,"note":"","driver":null},{"day":5,"hour":21,"t":5.875,"score":0.528,"level":"green","notify":false,"do":5.4,"note":"","driver":null},{"day":6,"hour":3,"t":6.125,"score":0.819,"level":"green","notify":false,"do":4.24,"note":"","driver":null},{"day":6,"hour":9,"t":6.375,"score":0.602,"level":"green","notify":false,"do":6.11,"note":"","driver":null},{"day":6,"hour":15,"t":6.625,"score":0.785,"level":"green","notify":false,"do":7.14,"note":"","driver":null},{"day":6,"hour":21,"t":6.875,"score":0.442,"level":"green","notify":false,"do":5.66,"note":"","driver":null},{"day":7,"hour":3,"t":7.125,"score":0.312,"level":"green","notify":false,"do":4.58,"note":"","driver":null},{"day":7,"hour":9,"t":7.375,"score":2.801,"level":"green","notify":false,"do":5.61,"note":"","driver":null},{"day":7,"hour":15,"t":7.625,"score":1.46,"level":"green","notify":false,"do":7.01,"note":"","driver":null},{"day":7,"hour":21,"t":7.875,"score":0.098,"level":"green","notify":false,"do":4.94,"note":"","driver":null},{"day":8,"hour":3,"t":8.125,"score":1.428,"level":"green","notify":false,"do":3.68,"note":"","driver":"transient_rate"},{"day":8,"hour":9,"t":8.375,"score":0.75,"level":"green","notify":false,"do":6.29,"note":"","driver":"transient_rate"},{"day":8,"hour":15,"t":8.625,"score":0.671,"level":"green","notify":false,"do":7.55,"note":"","driver":null},{"day":8,"hour":21,"t":8.875,"score":0.571,"level":"green","notify":false,"do":5.67,"note":"","driver":null},{"day":9,"hour":3,"t":9.125,"score":2.609,"level":"green","notify":false,"do":1.2,"note":"simulated dissolved-oxygen crash","driver":"transient_rate"},{"day":9,"hour":9,"t":9.375,"score":0.132,"level":"green","notify":false,"do":6.0,"note":"simulated dissolved-oxygen crash","driver":null},{"day":9,"hour":15,"t":9.625,"score":1.215,"level":"green","notify":false,"do":7.26,"note":"simulated dissolved-oxygen crash","driver":"spectral_centroid"},{"day":9,"hour":21,"t":9.875,"score":1.331,"level":"green","notify":false,"do":5.58,"note":"simulated dissolved-oxygen crash","driver":"motion_ratio"},{"day":10,"hour":3,"t":10.125,"score":0.509,"level":"green","notify":false,"do":4.7,"note":"","driver":null},{"day":10,"hour":9,"t":10.375,"score":0.431,"level":"green","notify":false,"do":6.38,"note":"","driver":null},{"day":10,"hour":15,"t":10.625,"score":1.208,"level":"green","notify":false,"do":7.53,"note":"","driver":"spectral_flatness"},{"day":10,"hour":21,"t":10.875,"score":0.576,"level":"green","notify":false,"do":5.48,"note":"","driver":null},{"day":11,"hour":3,"t":11.125,"score":0.625,"level":"green","notify":false,"do":4.87,"note":"","driver":null},{"day":11,"hour":9,"t":11.375,"score":0.708,"level":"green","notify":false,"do":5.79,"note":"","driver":null},{"day":11,"hour":15,"t":11.625,"score":0.555,"level":"green","notify":false,"do":7.44,"note":"","driver":null},{"day":11,"hour":21,"t":11.875,"score":1.933,"level":"green","notify":false,"do":5.12,"note":"","driver":"motion_ratio"},{"day":12,"hour":3,"t":12.125,"score":0.165,"level":"green","notify":false,"do":4.35,"note":"","driver":null},{"day":12,"hour":9,"t":12.375,"score":0.377,"level":"green","notify":false,"do":5.78,"note":"","driver":null},{"day":12,"hour":15,"t":12.625,"score":1.125,"level":"green","notify":false,"do":7.16,"note":"","driver":"spectral_flatness"},{"day":12,"hour":21,"t":12.875,"score":0.411,"level":"green","notify":false,"do":5.31,"note":"","driver":null},{"day":13,"hour":3,"t":13.125,"score":2.171,"level":"green","notify":false,"do":4.01,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":13,"hour":9,"t":13.375,"score":2.483,"level":"green","notify":false,"do":6.41,"note":"simulated feeding decline, water normal","driver":"spectral_flatness"},{"day":13,"hour":15,"t":13.625,"score":1.22,"level":"green","notify":false,"do":7.91,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":13,"hour":21,"t":13.875,"score":0.676,"level":"green","notify":false,"do":5.44,"note":"simulated feeding decline, water normal","driver":null},{"day":14,"hour":3,"t":14.125,"score":1.979,"level":"green","notify":false,"do":4.21,"note":"simulated feeding decline, water normal","driver":"activity_duty"},{"day":14,"hour":9,"t":14.375,"score":0.493,"level":"green","notify":false,"do":6.11,"note":"simulated feeding decline, water normal","driver":null},{"day":14,"hour":15,"t":14.625,"score":1.912,"level":"green","notify":false,"do":7.63,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":14,"hour":21,"t":14.875,"score":0.207,"level":"green","notify":false,"do":5.13,"note":"simulated feeding decline, water normal","driver":null},{"day":15,"hour":3,"t":15.125,"score":1.882,"level":"green","notify":false,"do":4.38,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":15,"hour":9,"t":15.375,"score":1.498,"level":"green","notify":false,"do":6.02,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":15,"hour":15,"t":15.625,"score":0.717,"level":"green","notify":false,"do":7.14,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":15,"hour":21,"t":15.875,"score":1.733,"level":"green","notify":false,"do":4.57,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":3,"t":16.125,"score":1.108,"level":"green","notify":false,"do":4.0,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":9,"t":16.375,"score":4.076,"level":"green","notify":false,"do":6.5,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":15,"t":16.625,"score":4.115,"level":"amber_bio","notify":true,"do":7.8,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":16,"hour":21,"t":16.875,"score":2.579,"level":"amber_bio","notify":false,"do":5.15,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":17,"hour":3,"t":17.125,"score":1.091,"level":"green","notify":false,"do":4.4,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":17,"hour":9,"t":17.375,"score":4.196,"level":"amber_bio","notify":false,"do":5.81,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":17,"hour":15,"t":17.625,"score":4.114,"level":"amber_bio","notify":true,"do":7.48,"note":"simulated feeding decline, water normal","driver":"transient_rate"},{"day":17,"hour":21,"t":17.875,"score":2.653,"level":"amber_bio","notify":false,"do":5.38,"note":"simulated feeding decline, water normal","driver":"motion_ratio"},{"day":18,"hour":3,"t":18.125,"score":1.066,"level":"green","notify":false,"do":3.94,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":9,"t":18.375,"score":4.233,"level":"red_bio","notify":true,"do":5.55,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":15,"t":18.625,"score":4.007,"level":"red_bio","notify":false,"do":7.94,"note":"simulated day a farmer would notice unaided","driver":"transient_rate"},{"day":18,"hour":21,"t":18.875,"score":3.153,"level":"red_bio","notify":false,"do":5.28,"note":"simulated day a farmer would notice unaided","driver":"motion_ratio"},{"day":19,"hour":3,"t":19.125,"score":1.001,"level":"green","notify":false,"do":4.68,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":9,"t":19.375,"score":2.604,"level":"red_bio","notify":true,"do":6.18,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":15,"t":19.625,"score":2.921,"level":"red_bio","notify":false,"do":7.35,"note":"simulated established outbreak","driver":"transient_rate"},{"day":19,"hour":21,"t":19.875,"score":2.421,"level":"green","notify":false,"do":5.61,"note":"simulated established outbreak","driver":"motion_ratio"},{"day":20,"hour":3,"t":20.125,"score":0.984,"level":"green","notify":false,"do":3.7,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":9,"t":20.375,"score":3.456,"level":"red_bio","notify":true,"do":5.51,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":15,"t":20.625,"score":3.511,"level":"red_bio","notify":false,"do":7.94,"note":"simulated established outbreak","driver":"transient_rate"},{"day":20,"hour":21,"t":20.875,"score":2.793,"level":"red_bio","notify":false,"do":5.32,"note":"simulated established outbreak","driver":"transient_rate"}],"summary":{"bio_alerts":13,"false_bio_alerts_healthy_period":0,"first_bio_alert_day":16,"water_alerts":0}}},"alerts":[{"day":9,"hour":3,"level":"amber_water","label":"Water quality - act now","notify":true,"score":2.61,"scenario_note":"simulated dissolved-oxygen crash","sms":{"en":"PondSentinel OY-01: water problem detected (dissolved oxygen critical at 1.2 mg/L). Start aerator or change water now. This is not a disease alert. Any fish at the surface gulping? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: water get problem (oxygen for water don low well well - 1.2 mg/L). Put aerator or change the water now now. Na no be sickness alert. Fish dey for top dey open mouth? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: omi ni isoro (ategun inu omi ti dinku pupo - 1.2 mg/L). Tan ero afefe tabi pada omi ni bayi. Eyi ki se ikilo arun. Nje eja wa loke omi ti won n mi? Da pada 1 beeni 2 beeko."},"segments":2},{"day":16,"hour":15,"level":"amber_bio","label":"Unexplained change - inspect","notify":true,"score":4.11,"scenario_note":"simulated feeding decline, water normal","sms":{"en":"PondSentinel OY-01: the pond sounds different from normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the pond no dey sound as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iro adagun naa yato si bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."},"segments":2},{"day":16,"hour":21,"level":"amber_bio","label":"Unexplained change - inspect","notify":false,"score":2.58,"scenario_note":"simulated feeding decline, water normal","sms":{"en":"PondSentinel OY-01: the pond sounds different from normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the pond no dey sound as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iro adagun naa yato si bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."},"segments":2},{"day":17,"hour":9,"level":"amber_bio","label":"Unexplained change - inspect","notify":false,"score":4.2,"scenario_note":"simulated feeding decline, water normal","sms":{"en":"PondSentinel OY-01: the pond sounds different from normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the pond no dey sound as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iro adagun naa yato si bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."},"segments":2},{"day":17,"hour":15,"level":"amber_bio","label":"Unexplained change - inspect","notify":true,"score":4.11,"scenario_note":"simulated feeding decline, water normal","sms":{"en":"PondSentinel OY-01: the pond sounds different from normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the pond no dey sound as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iro adagun naa yato si bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."},"segments":2},{"day":17,"hour":21,"level":"amber_bio","label":"Unexplained change - inspect","notify":false,"score":2.65,"scenario_note":"simulated feeding decline, water normal","sms":{"en":"PondSentinel OY-01: the pond sounds different from normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the pond no dey sound as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iro adagun naa yato si bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."},"segments":2},{"day":18,"hour":9,"level":"red_bio","label":"Sustained change - sample now","notify":true,"score":4.23,"scenario_note":"simulated day a farmer would notice unaided","sms":{"en":"PondSentinel OY-01: change has lasted 3 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 3 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 3, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":18,"hour":15,"level":"red_bio","label":"Sustained change - sample now","notify":false,"score":4.01,"scenario_note":"simulated day a farmer would notice unaided","sms":{"en":"PondSentinel OY-01: change has lasted 3 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 3 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 3, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":18,"hour":21,"level":"red_bio","label":"Sustained change - sample now","notify":false,"score":3.15,"scenario_note":"simulated day a farmer would notice unaided","sms":{"en":"PondSentinel OY-01: change has lasted 3 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 3 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 3, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":19,"hour":9,"level":"red_bio","label":"Sustained change - sample now","notify":true,"score":2.6,"scenario_note":"simulated established outbreak","sms":{"en":"PondSentinel OY-01: change has lasted 4 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 4 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 4, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":19,"hour":15,"level":"red_bio","label":"Sustained change - sample now","notify":false,"score":2.92,"scenario_note":"simulated established outbreak","sms":{"en":"PondSentinel OY-01: change has lasted 4 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 4 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 4, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":20,"hour":9,"level":"red_bio","label":"Sustained change - sample now","notify":true,"score":3.46,"scenario_note":"simulated established outbreak","sms":{"en":"PondSentinel OY-01: change has lasted 5 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 5 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 5, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":20,"hour":15,"level":"red_bio","label":"Sustained change - sample now","notify":false,"score":3.51,"scenario_note":"simulated established outbreak","sms":{"en":"PondSentinel OY-01: change has lasted 5 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 5 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 5, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2},{"day":20,"hour":21,"level":"red_bio","label":"Sustained change - sample now","notify":false,"score":2.79,"scenario_note":"simulated established outbreak","sms":{"en":"PondSentinel OY-01: change has lasted 5 days and the water tests are fine. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.","pcm":"PondSentinel OY-01: the change don tey reach 5 days and water test okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.","yo":"PondSentinel OY-01: iyipada naa ti to ojo 5, omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."},"segments":2}],"summary":{"note":"ALL FIGURES BELOW COME FROM SIMULATED INPUT - see pondsentinel/simulate.py","observations":84,"alerts":14,"sms_sent":6,"water_alerts":1,"bio_alerts":13,"first_bio_alert_day":16,"scenario_unaided_notice_day":18,"lead_days_in_this_scenario":2,"bio_alerts_during_healthy_days":0,"day9_classified_as_water_not_disease":true}};
+
+const COL = {green:'--normal', amber_water:'--water', amber_bio:'--inspect', red_bio:'--sample'};
+const NAME = {green:'Normal', amber_water:'Water: aerate now', amber_bio:'Unexplained: inspect', red_bio:'Sustained: sample now'};
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+let gate = true, showTable = false;
+
+const W=860,H=330,M={t:18,r:16,b:44,l:62};
+const iw=W-M.l-M.r, ih=H-M.t-M.b;
+const X=t=>M.l+(t/21.5)*iw, Y=s=>M.t+ih-(s/4.6)*ih;
+
+function render(){
+  const track = gate ? DATA.ablation.with_water_gate : DATA.ablation.without_water_gate;
+  const rows = track.rows, s = track.summary;
+  const svg = document.getElementById('svg');
+  let o = '';
+
+  o += `<rect x="${M.l}" y="${M.t}" width="${X(8)-M.l}" height="${ih}" fill="${cssv('--ink')}" opacity=".035"/>`;
+  o += `<text x="${M.l+8}" y="${M.t+16}" font-size="11.5" fill="${cssv('--ink2')}">baseline learning</text>`;
+
+  for(let v=0;v<=4;v++){
+    o += `<line x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${cssv('--grid')}" stroke-width="1"/>`;
+    o += `<text x="${M.l-10}" y="${Y(v)+4}" text-anchor="end" font-size="11.5" fill="${cssv('--ink2')}">${v}</text>`;
+  }
+  for(let d=0;d<=20;d+=5){
+    o += `<text x="${X(d)}" y="${H-M.b+20}" text-anchor="middle" font-size="11.5" fill="${cssv('--ink2')}">${d}</text>`;
+  }
+  o += `<text x="${M.l+iw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="${cssv('--ink2')}">day of deployment (simulated)</text>`;
+  o += `<text transform="translate(14,${M.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${cssv('--ink2')}">deviation (robust σ)</text>`;
+
+  o += `<line x1="${M.l}" x2="${W-M.r}" y1="${Y(2.5)}" y2="${Y(2.5)}" stroke="${cssv('--sample')}" stroke-width="1.5" stroke-dasharray="5 4" opacity=".75"/>`;
+  o += `<text x="${M.l+6}" y="${Y(2.5)-7}" font-size="11.5" fill="${cssv('--sample')}">alert threshold</text>`;
+
+  o += `<polyline fill="none" stroke="${cssv('--grid')}" stroke-width="2" points="${rows.map(r=>`${X(r.t).toFixed(1)},${Y(r.score).toFixed(1)}`).join(' ')}"/>`;
+
+  rows.forEach((r,i)=>{
+    const c = cssv(COL[r.level]);
+    const big = r.level!=='green';
+    o += `<circle cx="${X(r.t).toFixed(1)}" cy="${Y(r.score).toFixed(1)}" r="${big?5.5:3.6}" fill="${c}" stroke="${cssv('--surface')}" stroke-width="2" data-i="${i}"/>`;
+  });
+  svg.innerHTML = o;
+
+  const tip = document.getElementById('tip');
+  svg.querySelectorAll('circle[data-i]').forEach(el=>{
+    el.style.cursor='crosshair';
+    el.addEventListener('mouseenter',e=>{
+      const r = rows[+el.dataset.i];
+      const box = svg.getBoundingClientRect();
+      tip.innerHTML = `<b>Day ${r.day}, ${String(r.hour).padStart(2,'0')}:00</b><br>${NAME[r.level]}<br>deviation ${r.score.toFixed(2)}σ · DO ${r.do} mg/L${r.note?'<br>'+r.note:''}`;
+      tip.style.left = (X(r.t)/W*box.width)+'px';
+      tip.style.top  = (Y(r.score)/H*box.height)+'px';
+      tip.style.opacity = 1;
+    });
+    el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  });
+
+  const falseAlarms = s.false_bio_alerts_healthy_period;
+  const crash = rows.find(r=>r.day===DATA.ablation.scenario.oxygen_crash_day&&r.hour===3);
+  const CRASH = {green:'Nothing at all', amber_water:'Water, aerate now', amber_bio:'Disease'};
+  document.getElementById('verdict').innerHTML = `
+    <div><dt>Day 9 oxygen crash reported as</dt><dd style="color:${crash.level==='amber_water'?cssv('--water'):cssv('--sample')}">${CRASH[crash.level]||NAME[crash.level]}</dd></div>
+    <div><dt>First biological alert</dt><dd>Day ${s.first_bio_alert_day}<small>, unaided notice day 18</small></dd></div>
+    <div><dt>False disease alerts, healthy period</dt><dd style="color:${falseAlarms?cssv('--sample'):'inherit'}">${falseAlarms}</dd></div>
+    <div><dt>Water alerts raised</dt><dd>${s.water_alerts}</dd></div>`;
+
+  document.getElementById('readout').textContent = gate
+    ? `With the gate on, the day-9 oxygen crash is reported as a water problem: switch on the aerator, this is not a disease alert. The first biological alert comes on day ${s.first_bio_alert_day}. The scenario sets day 18 as the day a farmer would notice unaided.`
+    : crash.level==='green'
+    ? 'Without the gate, nobody is told about the oxygen crash. A biological alert needs more than one unusual recording, so a single quiet dawn is held back, and the pond suffocates in silence. Sound alone cannot cover this case. The water reading has to.'
+    : 'Without the gate, the same oxygen crash is reported as disease on day 9. That farmer is told to inspect or sample while the pond is suffocating.';
+
+  if(showTable){
+    const alerts = rows.filter(r=>r.level!=='green');
+    document.getElementById('tblwrap').innerHTML =
+      `<table><caption class="vh">Alerts raised</caption><thead><tr><th>Day</th><th>Hour</th><th>Deviation σ</th><th>DO mg/L</th><th>Alert</th></tr></thead><tbody>`
+      + alerts.map(r=>`<tr><td>${r.day}</td><td>${String(r.hour).padStart(2,'0')}:00</td><td>${r.score.toFixed(2)}</td><td>${r.do}</td><td>${NAME[r.level]}</td></tr>`).join('')
+      + `</tbody></table>`;
+  }
+}
+
+function setGate(v){
+  gate=v;
+  document.getElementById('b-on').setAttribute('aria-pressed',String(v));
+  document.getElementById('b-off').setAttribute('aria-pressed',String(!v));
+  render();
+}
+document.getElementById('b-on').onclick  = ()=>setGate(true);
+document.getElementById('b-off').onclick = ()=>setGate(false);
+document.getElementById('b-tbl').onclick = e=>{
+  showTable=!showTable;
+  e.target.setAttribute('aria-pressed',String(showTable));
+  e.target.textContent = showTable?'Hide table':'Show as table';
+  document.getElementById('tblwrap').hidden = !showTable;
+  render();
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
