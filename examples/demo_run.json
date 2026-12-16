@@ -1,0 +1,2282 @@
+{
+  "summary": {
+    "note": "ALL FIGURES BELOW COME FROM SIMULATED INPUT - see pondsentinel/simulate.py",
+    "observations": 84,
+    "alerts": 15,
+    "water_alerts": 1,
+    "bio_alerts": 14,
+    "first_bio_alert_day": 16,
+    "scenario_unaided_notice_day": 18,
+    "lead_days_in_this_scenario": 2,
+    "bio_alerts_during_healthy_days": 0,
+    "day9_classified_as_water_not_disease": true
+  },
+  "alerts": [
+    {
+      "day": 9,
+      "hour": 3,
+      "level": "amber_water",
+      "label": "Water quality - act now",
+      "score": 2.61,
+      "scenario_note": "simulated dissolved-oxygen crash",
+      "sms": {
+        "en": "PondSentinel OY-01: water problem detected (dissolved oxygen critical at 1.2 mg/L). Start aerator or change water now. This is not a disease alert. Any fish at the surface gulping? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: water get problem (oxygen for water don low well well - 1.2 mg/L). Put aerator or change the water now now. Na no be sickness alert. Fish dey for top dey open mouth? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: omi ni isoro (ategun inu omi ti dinku pupo - 1.2 mg/L). Tan ero afefe tabi pada omi ni bayi. Eyi ki se ikilo arun. Nje eja wa loke omi ti won n mi? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 16,
+      "hour": 9,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 4.08,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 16,
+      "hour": 15,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 4.11,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 16,
+      "hour": 21,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 2.58,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 17,
+      "hour": 9,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 4.2,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 17,
+      "hour": 15,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 4.11,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 17,
+      "hour": 21,
+      "level": "amber_bio",
+      "label": "Unexplained change - inspect",
+      "score": 2.65,
+      "scenario_note": "simulated feeding decline, water normal",
+      "sms": {
+        "en": "PondSentinel OY-01: the pond sounds quieter than normal for this time of day and the water tests are fine. Walk the pond and look at the fish. Do not treat yet. Any dead fish or fish not eating? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the pond quiet pass as e dey normally do this time, and water test okay. Waka go look the fish well well. No give medicine yet. Any fish don die or dem no dey chop? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: adagun naa dake ju bi o ti maa n ri ni akoko yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 18,
+      "hour": 9,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 4.23,
+      "scenario_note": "simulated day a farmer would notice unaided",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 3 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 3 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 3 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 18,
+      "hour": 15,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 4.01,
+      "scenario_note": "simulated day a farmer would notice unaided",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 3 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 3 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 3 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 18,
+      "hour": 21,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 3.15,
+      "scenario_note": "simulated day a farmer would notice unaided",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 3 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 3 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 3 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 19,
+      "hour": 9,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 2.6,
+      "scenario_note": "simulated established outbreak",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 4 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 4 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 4 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 19,
+      "hour": 15,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 2.92,
+      "scenario_note": "simulated established outbreak",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 4 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 4 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 4 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 20,
+      "hour": 9,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 3.46,
+      "scenario_note": "simulated established outbreak",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 5 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 5 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 5 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 20,
+      "hour": 15,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 3.51,
+      "scenario_note": "simulated established outbreak",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 5 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 5 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 5 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    },
+    {
+      "day": 20,
+      "hour": 21,
+      "level": "red_bio",
+      "label": "Sustained change - sample now",
+      "score": 2.79,
+      "scenario_note": "simulated established outbreak",
+      "sms": {
+        "en": "PondSentinel OY-01: change has lasted 5 days with normal water. Take fish and water samples today for the laboratory. Do not use antibiotics before the result - it may be a parasite, and blanket dosing costs money and breeds resistance. Can an officer reach the farm today? Reply 1 yes 2 no.",
+        "pcm": "PondSentinel OY-01: the change don tey reach 5 days and water still okay. Carry fish and water sample go laboratory today. No use antibiotic before result comot - e fit be parasite, and to dey pour medicine anyhow dey waste money and dey breed resistance. Officer fit reach the farm today? Reply 1 yes 2 no.",
+        "yo": "PondSentinel OY-01: iyipada naa ti to ojo 5 ti omi si dara. Mu apere eja ati omi lo si ile-iwosan loni. Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun fun gbogbo won n na owo o si n mu resistance wa. Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+      },
+      "segments": 2
+    }
+  ],
+  "observations": [
+    {
+      "day": 0,
+      "hour": 3,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.08,
+      "nh3_mg_l": 0.0028,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.336207110414094,
+        "b_aerator_db": -37.697746846768204,
+        "b_motion_db": -37.49260701174636,
+        "b_transient_db": -38.086371369301105,
+        "motion_ratio": 0.3538472675772476,
+        "transient_rate": 16.0,
+        "spectral_centroid": 999.9767085253233,
+        "spectral_flatness": 0.5699648905827935,
+        "activity_duty": 0.008333333333333333
+      }
+    },
+    {
+      "day": 0,
+      "hour": 9,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.03,
+      "nh3_mg_l": 0.0073,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.23897987752939,
+        "b_aerator_db": -27.192951751226147,
+        "b_motion_db": -35.83900685032379,
+        "b_transient_db": -38.851109685898365,
+        "motion_ratio": 0.11336089348522271,
+        "transient_rate": 85.0,
+        "spectral_centroid": 325.68349618074944,
+        "spectral_flatness": 0.15607919677494933,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 0,
+      "hour": 15,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.58,
+      "nh3_mg_l": 0.084,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.25907029003094,
+        "b_aerator_db": -27.193562769845123,
+        "b_motion_db": -35.99503420733465,
+        "b_transient_db": -38.90347298673519,
+        "motion_ratio": 0.10988754813108112,
+        "transient_rate": 89.0,
+        "spectral_centroid": 323.2802025222861,
+        "spectral_flatness": 0.1537254029685871,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 0,
+      "hour": 21,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.39,
+      "nh3_mg_l": 0.0128,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.358978358634126,
+        "b_aerator_db": -37.776349616325305,
+        "b_motion_db": -37.5050255900534,
+        "b_transient_db": -38.07374547711344,
+        "motion_ratio": 0.3550258595880125,
+        "transient_rate": 21.0,
+        "spectral_centroid": 994.1951174897035,
+        "spectral_flatness": 0.5744606310472871,
+        "activity_duty": 0.01
+      }
+    },
+    {
+      "day": 1,
+      "hour": 3,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.48,
+      "nh3_mg_l": 0.0045,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.51108948775938,
+        "b_aerator_db": -37.81230466716756,
+        "b_motion_db": -37.78476051190787,
+        "b_transient_db": -38.22610826909481,
+        "motion_ratio": 0.3451790874240256,
+        "transient_rate": 13.0,
+        "spectral_centroid": 983.0286128877354,
+        "spectral_flatness": 0.5665460635288357,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 1,
+      "hour": 9,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.32,
+      "nh3_mg_l": 0.0085,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.18325198070094,
+        "b_aerator_db": -27.225193938018887,
+        "b_motion_db": -35.40018578355796,
+        "b_transient_db": -38.52597211287792,
+        "motion_ratio": 0.1241329592509946,
+        "transient_rate": 114.0,
+        "spectral_centroid": 344.78769877489384,
+        "spectral_flatness": 0.1690124842644598,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 1,
+      "hour": 15,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.39,
+      "nh3_mg_l": 0.0384,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.207099827898812,
+        "b_aerator_db": -27.209685113492856,
+        "b_motion_db": -35.63523013322731,
+        "b_transient_db": -38.64952818757747,
+        "motion_ratio": 0.11822199676433151,
+        "transient_rate": 89.0,
+        "spectral_centroid": 335.909050081635,
+        "spectral_flatness": 0.1636971091468246,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 1,
+      "hour": 21,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.45,
+      "nh3_mg_l": 0.0122,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.37130246702074,
+        "b_aerator_db": -37.69312352744164,
+        "b_motion_db": -37.562074732856686,
+        "b_transient_db": -38.15744978209768,
+        "motion_ratio": 0.3518441802923124,
+        "transient_rate": 17.0,
+        "spectral_centroid": 1019.9846877390621,
+        "spectral_flatness": 0.5673556842146756,
+        "activity_duty": 0.01
+      }
+    },
+    {
+      "day": 2,
+      "hour": 3,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.14,
+      "nh3_mg_l": 0.0029,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.30046546247373,
+        "b_aerator_db": -37.76152343205248,
+        "b_motion_db": -37.32350137961337,
+        "b_transient_db": -38.0642867058304,
+        "motion_ratio": 0.3640012380435968,
+        "transient_rate": 20.0,
+        "spectral_centroid": 999.434418185511,
+        "spectral_flatness": 0.5733234495518046,
+        "activity_duty": 0.013333333333333334
+      }
+    },
+    {
+      "day": 2,
+      "hour": 9,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.41,
+      "nh3_mg_l": 0.0123,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.252297640691374,
+        "b_aerator_db": -27.208915510069733,
+        "b_motion_db": -35.87610713006525,
+        "b_transient_db": -38.838723856343336,
+        "motion_ratio": 0.11283075471296251,
+        "transient_rate": 89.0,
+        "spectral_centroid": 327.54374244913686,
+        "spectral_flatness": 0.15724975869724245,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 2,
+      "hour": 15,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.37,
+      "nh3_mg_l": 0.0406,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.211031284562925,
+        "b_aerator_db": -27.247035706005054,
+        "b_motion_db": -35.52588817901612,
+        "b_transient_db": -38.579167431869415,
+        "motion_ratio": 0.12160915906314855,
+        "transient_rate": 97.0,
+        "spectral_centroid": 338.71829744197225,
+        "spectral_flatness": 0.1663491247045518,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 2,
+      "hour": 21,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.99,
+      "nh3_mg_l": 0.0141,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.13675449952233,
+        "b_aerator_db": -37.69780213963551,
+        "b_motion_db": -37.06666811832618,
+        "b_transient_db": -37.90035420129121,
+        "motion_ratio": 0.3717362615272952,
+        "transient_rate": 26.0,
+        "spectral_centroid": 1031.670417595821,
+        "spectral_flatness": 0.5795000211717931,
+        "activity_duty": 0.015
+      }
+    },
+    {
+      "day": 3,
+      "hour": 3,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.32,
+      "nh3_mg_l": 0.005,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.306956357525344,
+        "b_aerator_db": -37.79451056591027,
+        "b_motion_db": -37.343055450899556,
+        "b_transient_db": -38.019755400312114,
+        "motion_ratio": 0.3627149601812423,
+        "transient_rate": 24.0,
+        "spectral_centroid": 1020.6531169142219,
+        "spectral_flatness": 0.5785682205776488,
+        "activity_duty": 0.01
+      }
+    },
+    {
+      "day": 3,
+      "hour": 9,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.97,
+      "nh3_mg_l": 0.0054,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.207738089525296,
+        "b_aerator_db": -27.228495654619536,
+        "b_motion_db": -35.48173969935065,
+        "b_transient_db": -38.55564762846056,
+        "motion_ratio": 0.12223200140764674,
+        "transient_rate": 106.0,
+        "spectral_centroid": 344.87995668192406,
+        "spectral_flatness": 0.16870944448924818,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 3,
+      "hour": 15,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.97,
+      "nh3_mg_l": 0.0534,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.210679799817807,
+        "b_aerator_db": -27.199388097694044,
+        "b_motion_db": -35.675587273715635,
+        "b_transient_db": -38.686029022492235,
+        "motion_ratio": 0.117085738905488,
+        "transient_rate": 88.0,
+        "spectral_centroid": 334.38241931346647,
+        "spectral_flatness": 0.163188088999484,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 3,
+      "hour": 21,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.16,
+      "nh3_mg_l": 0.0135,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.4203229948015,
+        "b_aerator_db": -37.79318156153825,
+        "b_motion_db": -37.567849535299736,
+        "b_transient_db": -38.137639701234626,
+        "motion_ratio": 0.3537967471765346,
+        "transient_rate": 18.0,
+        "spectral_centroid": 1018.4785659140504,
+        "spectral_flatness": 0.5710301603161039,
+        "activity_duty": 0.008333333333333333
+      }
+    },
+    {
+      "day": 4,
+      "hour": 3,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 3.82,
+      "nh3_mg_l": 0.0029,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.419987811588875,
+        "b_aerator_db": -37.80180719302082,
+        "b_motion_db": -37.60129921753856,
+        "b_transient_db": -38.16446268247275,
+        "motion_ratio": 0.35294989383611663,
+        "transient_rate": 18.0,
+        "spectral_centroid": 983.0498151252447,
+        "spectral_flatness": 0.5690458825503961,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 4,
+      "hour": 9,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.91,
+      "nh3_mg_l": 0.0053,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.211217330537057,
+        "b_aerator_db": -27.210834644669724,
+        "b_motion_db": -35.64497347134016,
+        "b_transient_db": -38.66943169969153,
+        "motion_ratio": 0.1180459181611316,
+        "transient_rate": 93.0,
+        "spectral_centroid": 334.6737844853943,
+        "spectral_flatness": 0.16339254316315757,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 4,
+      "hour": 15,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.4,
+      "nh3_mg_l": 0.038,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.151210520527478,
+        "b_aerator_db": -27.201840580693613,
+        "b_motion_db": -35.320370085655114,
+        "b_transient_db": -38.466152052265045,
+        "motion_ratio": 0.1254895454449421,
+        "transient_rate": 99.0,
+        "spectral_centroid": 343.91295199155013,
+        "spectral_flatness": 0.16941200324876904,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 4,
+      "hour": 21,
+      "score": 0.0,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.63,
+      "nh3_mg_l": 0.0114,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.25526998562505,
+        "b_aerator_db": -37.73134922293517,
+        "b_motion_db": -37.292432943327334,
+        "b_transient_db": -38.03121613798501,
+        "motion_ratio": 0.3639743864675905,
+        "transient_rate": 25.0,
+        "spectral_centroid": 995.6373638973133,
+        "spectral_flatness": 0.5705834078694124,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 5,
+      "hour": 3,
+      "score": 0.405,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.67,
+      "nh3_mg_l": 0.0034,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.31121172342654,
+        "b_aerator_db": -37.832529321902825,
+        "b_motion_db": -37.299020492536684,
+        "b_transient_db": -38.03725515739382,
+        "motion_ratio": 0.3665583784598807,
+        "transient_rate": 26.0,
+        "spectral_centroid": 1000.9490238900921,
+        "spectral_flatness": 0.5778969431518002,
+        "activity_duty": 0.013333333333333334
+      }
+    },
+    {
+      "day": 5,
+      "hour": 9,
+      "score": 0.748,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.59,
+      "nh3_mg_l": 0.0047,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.188874559193913,
+        "b_aerator_db": -27.230151934736327,
+        "b_motion_db": -35.37643724337982,
+        "b_transient_db": -38.496403416217,
+        "motion_ratio": 0.12479325308915654,
+        "transient_rate": 101.0,
+        "spectral_centroid": 347.8552366957511,
+        "spectral_flatness": 0.17010274303688067,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 5,
+      "hour": 15,
+      "score": 0.228,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.34,
+      "nh3_mg_l": 0.0612,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.195150143225376,
+        "b_aerator_db": -27.179702356968747,
+        "b_motion_db": -35.62533130922571,
+        "b_transient_db": -38.629573342685845,
+        "motion_ratio": 0.11775681188963609,
+        "transient_rate": 110.0,
+        "spectral_centroid": 338.32084802805343,
+        "spectral_flatness": 0.16423083103382488,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 5,
+      "hour": 21,
+      "score": 0.528,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.4,
+      "nh3_mg_l": 0.0116,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.23531481644239,
+        "b_aerator_db": -37.781541108493954,
+        "b_motion_db": -37.19768547155874,
+        "b_transient_db": -37.95589808557445,
+        "motion_ratio": 0.3684580910266676,
+        "transient_rate": 24.0,
+        "spectral_centroid": 1011.8754291688819,
+        "spectral_flatness": 0.5805435217852457,
+        "activity_duty": 0.015
+      }
+    },
+    {
+      "day": 6,
+      "hour": 3,
+      "score": 0.819,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.24,
+      "nh3_mg_l": 0.0035,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.49118657364585,
+        "b_aerator_db": -37.81237575214723,
+        "b_motion_db": -37.71222657329346,
+        "b_transient_db": -38.21043393641253,
+        "motion_ratio": 0.3485750619769873,
+        "transient_rate": 20.0,
+        "spectral_centroid": 1007.0393531682965,
+        "spectral_flatness": 0.5680658272953596,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 6,
+      "hour": 9,
+      "score": 0.602,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.11,
+      "nh3_mg_l": 0.008,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.155754067183075,
+        "b_aerator_db": -27.18952380340307,
+        "b_motion_db": -35.416983467230835,
+        "b_transient_db": -38.441004801262835,
+        "motion_ratio": 0.1227405903634885,
+        "transient_rate": 102.0,
+        "spectral_centroid": 347.9159137270706,
+        "spectral_flatness": 0.169114223884357,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 6,
+      "hour": 15,
+      "score": 0.785,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.14,
+      "nh3_mg_l": 0.0305,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.196803092860602,
+        "b_aerator_db": -27.216909468406257,
+        "b_motion_db": -35.548308078634044,
+        "b_transient_db": -38.54464711914901,
+        "motion_ratio": 0.12031528086669449,
+        "transient_rate": 111.0,
+        "spectral_centroid": 341.6620855271701,
+        "spectral_flatness": 0.1678163911986185,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 6,
+      "hour": 21,
+      "score": 0.442,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.66,
+      "nh3_mg_l": 0.0144,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.31907947546576,
+        "b_aerator_db": -37.82450721756249,
+        "b_motion_db": -37.35578141539813,
+        "b_transient_db": -38.04125494731346,
+        "motion_ratio": 0.36341410388130346,
+        "transient_rate": 20.0,
+        "spectral_centroid": 1014.0284386093524,
+        "spectral_flatness": 0.5757222147247596,
+        "activity_duty": 0.008333333333333333
+      }
+    },
+    {
+      "day": 7,
+      "hour": 3,
+      "score": 0.312,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.58,
+      "nh3_mg_l": 0.0049,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.31315039363415,
+        "b_aerator_db": -37.733417461616206,
+        "b_motion_db": -37.404077314349976,
+        "b_transient_db": -38.04384592055741,
+        "motion_ratio": 0.3584235572684823,
+        "transient_rate": 20.0,
+        "spectral_centroid": 1007.2848433443125,
+        "spectral_flatness": 0.5743973731607058,
+        "activity_duty": 0.011666666666666667
+      }
+    },
+    {
+      "day": 7,
+      "hour": 9,
+      "score": 2.801,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.61,
+      "nh3_mg_l": 0.0075,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.24383396916906,
+        "b_aerator_db": -27.20536335823286,
+        "b_motion_db": -35.8339305813368,
+        "b_transient_db": -38.86825075039977,
+        "motion_ratio": 0.11377326440459301,
+        "transient_rate": 97.0,
+        "spectral_centroid": 327.5650668295568,
+        "spectral_flatness": 0.15685730546822693,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 7,
+      "hour": 15,
+      "score": 1.46,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.01,
+      "nh3_mg_l": 0.0326,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -26.220833904359186,
+        "b_aerator_db": -27.191991404197488,
+        "b_motion_db": -35.77681159837133,
+        "b_transient_db": -38.80999434089901,
+        "motion_ratio": 0.1147255366708437,
+        "transient_rate": 81.0,
+        "spectral_centroid": 329.9182215861761,
+        "spectral_flatness": 0.15851191396232267,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 7,
+      "hour": 21,
+      "score": 0.098,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.94,
+      "nh3_mg_l": 0.0135,
+      "driver": null,
+      "reasons": [
+        "baseline learning period"
+      ],
+      "action": "No action - learning this pond.",
+      "features": {
+        "rms_db": -32.25371239010437,
+        "b_aerator_db": -37.758161430780596,
+        "b_motion_db": -37.284936761217985,
+        "b_transient_db": -37.985329634800834,
+        "motion_ratio": 0.36392436079143586,
+        "transient_rate": 22.0,
+        "spectral_centroid": 1012.9460916357908,
+        "spectral_flatness": 0.5757892742309386,
+        "activity_duty": 0.016666666666666666
+      }
+    },
+    {
+      "day": 8,
+      "hour": 3,
+      "score": 1.428,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 3.68,
+      "nh3_mg_l": 0.005,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.407571480879014,
+        "b_aerator_db": -37.71695186395006,
+        "b_motion_db": -37.65202139901236,
+        "b_transient_db": -38.11392370731691,
+        "motion_ratio": 0.3467088896851151,
+        "transient_rate": 11.0,
+        "spectral_centroid": 1022.5334875157017,
+        "spectral_flatness": 0.5708469319307801,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 8,
+      "hour": 9,
+      "score": 0.75,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.29,
+      "nh3_mg_l": 0.0101,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.195756131914226,
+        "b_aerator_db": -27.19152514683337,
+        "b_motion_db": -35.639091638732296,
+        "b_transient_db": -38.669242263756686,
+        "motion_ratio": 0.11775484720129153,
+        "transient_rate": 89.0,
+        "spectral_centroid": 334.41282257744956,
+        "spectral_flatness": 0.16265192307627718,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 8,
+      "hour": 15,
+      "score": 0.671,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.55,
+      "nh3_mg_l": 0.0272,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.165242434324117,
+        "b_aerator_db": -27.186759358304844,
+        "b_motion_db": -35.532812922054205,
+        "b_transient_db": -38.51696827710859,
+        "motion_ratio": 0.11996271063808198,
+        "transient_rate": 98.0,
+        "spectral_centroid": 342.77226911337095,
+        "spectral_flatness": 0.16760795063643374,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 8,
+      "hour": 21,
+      "score": 0.571,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.67,
+      "nh3_mg_l": 0.0134,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.20979690678546,
+        "b_aerator_db": -37.70511195111777,
+        "b_motion_db": -37.2072568851124,
+        "b_transient_db": -37.96217430656751,
+        "motion_ratio": 0.36601422912729237,
+        "transient_rate": 28.0,
+        "spectral_centroid": 1033.2086391928558,
+        "spectral_flatness": 0.5766369092730594,
+        "activity_duty": 0.013333333333333334
+      }
+    },
+    {
+      "day": 9,
+      "hour": 3,
+      "score": 2.609,
+      "level": "amber_water",
+      "water_status": "alarm",
+      "do_mg_l": 1.2,
+      "nh3_mg_l": 0.0033,
+      "driver": "transient_rate",
+      "reasons": [
+        "dissolved oxygen critical at 1.2 mg/L"
+      ],
+      "action": "Aerate or exchange water. Re-test in 2 hours.",
+      "features": {
+        "rms_db": -32.604046664845626,
+        "b_aerator_db": -37.73703384696428,
+        "b_motion_db": -38.07058697038538,
+        "b_transient_db": -38.306685721656024,
+        "motion_ratio": 0.33036911189287815,
+        "transient_rate": 3.0,
+        "spectral_centroid": 1005.6310558773574,
+        "spectral_flatness": 0.560514476969036,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 9,
+      "hour": 9,
+      "score": 0.132,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.0,
+      "nh3_mg_l": 0.0057,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.203820422258804,
+        "b_aerator_db": -27.192287264108717,
+        "b_motion_db": -35.65838542089529,
+        "b_transient_db": -38.62506472612057,
+        "motion_ratio": 0.11724076128780507,
+        "transient_rate": 97.0,
+        "spectral_centroid": 337.18259362990307,
+        "spectral_flatness": 0.16316844207564452,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 9,
+      "hour": 15,
+      "score": 1.215,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.26,
+      "nh3_mg_l": 0.0425,
+      "driver": "spectral_centroid",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.236617308722252,
+        "b_aerator_db": -27.211802064414144,
+        "b_motion_db": -35.786566667502996,
+        "b_transient_db": -38.80273537282434,
+        "motion_ratio": 0.11491991576626148,
+        "transient_rate": 87.0,
+        "spectral_centroid": 327.86724469870404,
+        "spectral_flatness": 0.15946144388529376,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 9,
+      "hour": 21,
+      "score": 1.331,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.58,
+      "nh3_mg_l": 0.0177,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.439006213706826,
+        "b_aerator_db": -37.83174443827444,
+        "b_motion_db": -37.65234320099703,
+        "b_transient_db": -38.17012300411331,
+        "motion_ratio": 0.3512293369427064,
+        "transient_rate": 16.0,
+        "spectral_centroid": 1025.2573589112976,
+        "spectral_flatness": 0.5700260851775668,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 10,
+      "hour": 3,
+      "score": 0.509,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.7,
+      "nh3_mg_l": 0.0036,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.23582358307712,
+        "b_aerator_db": -37.67657654497073,
+        "b_motion_db": -37.29533597298838,
+        "b_transient_db": -38.002364656693835,
+        "motion_ratio": 0.36156943934341124,
+        "transient_rate": 23.0,
+        "spectral_centroid": 1010.8197496651957,
+        "spectral_flatness": 0.5740336755391637,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 10,
+      "hour": 9,
+      "score": 0.431,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.38,
+      "nh3_mg_l": 0.01,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.21040352915535,
+        "b_aerator_db": -27.23685417855867,
+        "b_motion_db": -35.53913035364714,
+        "b_transient_db": -38.58650884338113,
+        "motion_ratio": 0.12106356604674298,
+        "transient_rate": 93.0,
+        "spectral_centroid": 342.34598865665436,
+        "spectral_flatness": 0.16640582324888425,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 10,
+      "hour": 15,
+      "score": 1.208,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.53,
+      "nh3_mg_l": 0.0345,
+      "driver": "spectral_flatness",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.181841063883375,
+        "b_aerator_db": -27.246385141836946,
+        "b_motion_db": -35.305597493532574,
+        "b_transient_db": -38.44784246340294,
+        "motion_ratio": 0.12688381335188564,
+        "transient_rate": 93.0,
+        "spectral_centroid": 347.5626509630727,
+        "spectral_flatness": 0.17258333768542902,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 10,
+      "hour": 21,
+      "score": 0.576,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.48,
+      "nh3_mg_l": 0.0097,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.314825409586334,
+        "b_aerator_db": -37.74699851581699,
+        "b_motion_db": -37.38318205932477,
+        "b_transient_db": -38.05875259209843,
+        "motion_ratio": 0.36028501506897603,
+        "transient_rate": 22.0,
+        "spectral_centroid": 1003.183056772751,
+        "spectral_flatness": 0.5751037744708745,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 11,
+      "hour": 3,
+      "score": 0.625,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.87,
+      "nh3_mg_l": 0.0022,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.271895440273155,
+        "b_aerator_db": -37.76762854152266,
+        "b_motion_db": -37.27423794160111,
+        "b_transient_db": -37.9897612973817,
+        "motion_ratio": 0.364869021379063,
+        "transient_rate": 16.0,
+        "spectral_centroid": 1016.3925414621277,
+        "spectral_flatness": 0.5771336548645444,
+        "activity_duty": 0.016666666666666666
+      }
+    },
+    {
+      "day": 11,
+      "hour": 9,
+      "score": 0.708,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.79,
+      "nh3_mg_l": 0.0111,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.16091876218046,
+        "b_aerator_db": -27.2031395679786,
+        "b_motion_db": -35.41046321675865,
+        "b_transient_db": -38.44979367711562,
+        "motion_ratio": 0.12323232082965913,
+        "transient_rate": 109.0,
+        "spectral_centroid": 346.4176579578662,
+        "spectral_flatness": 0.17083631966769589,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 11,
+      "hour": 15,
+      "score": 0.555,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.44,
+      "nh3_mg_l": 0.0504,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.14889670962649,
+        "b_aerator_db": -27.180698024181396,
+        "b_motion_db": -35.417338551023064,
+        "b_transient_db": -38.490250023122734,
+        "motion_ratio": 0.12261280651877762,
+        "transient_rate": 94.0,
+        "spectral_centroid": 342.894547312282,
+        "spectral_flatness": 0.1677420336207015,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 11,
+      "hour": 21,
+      "score": 1.933,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.12,
+      "nh3_mg_l": 0.0141,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.44567189429738,
+        "b_aerator_db": -37.68258331601191,
+        "b_motion_db": -37.739697856237356,
+        "b_transient_db": -38.218285079708124,
+        "motion_ratio": 0.34377326330245334,
+        "transient_rate": 20.0,
+        "spectral_centroid": 990.3482933524515,
+        "spectral_flatness": 0.5611810639442533,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 12,
+      "hour": 3,
+      "score": 0.165,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.35,
+      "nh3_mg_l": 0.0036,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.29217887647215,
+        "b_aerator_db": -37.75655544770729,
+        "b_motion_db": -37.341164622725856,
+        "b_transient_db": -38.04298399621926,
+        "motion_ratio": 0.3623758140125026,
+        "transient_rate": 24.0,
+        "spectral_centroid": 1001.3636321249527,
+        "spectral_flatness": 0.5737570029611079,
+        "activity_duty": 0.008333333333333333
+      }
+    },
+    {
+      "day": 12,
+      "hour": 9,
+      "score": 0.377,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.78,
+      "nh3_mg_l": 0.0078,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.18648919085741,
+        "b_aerator_db": -27.20343227490656,
+        "b_motion_db": -35.53703593512796,
+        "b_transient_db": -38.54202177305214,
+        "motion_ratio": 0.12027967001086964,
+        "transient_rate": 105.0,
+        "spectral_centroid": 343.3583108662818,
+        "spectral_flatness": 0.1680310083356537,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 12,
+      "hour": 15,
+      "score": 1.125,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.16,
+      "nh3_mg_l": 0.0518,
+      "driver": "spectral_flatness",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.253748207329362,
+        "b_aerator_db": -27.230323513449306,
+        "b_motion_db": -35.78346304942142,
+        "b_transient_db": -38.79294819858658,
+        "motion_ratio": 0.11538408066541266,
+        "transient_rate": 104.0,
+        "spectral_centroid": 331.02082127158815,
+        "spectral_flatness": 0.16022079949863352,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 12,
+      "hour": 21,
+      "score": 0.411,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.31,
+      "nh3_mg_l": 0.016,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.31699907566994,
+        "b_aerator_db": -37.74982192874036,
+        "b_motion_db": -37.398590412791386,
+        "b_transient_db": -38.05842035809152,
+        "motion_ratio": 0.3595367275272912,
+        "transient_rate": 26.0,
+        "spectral_centroid": 1026.969806287067,
+        "spectral_flatness": 0.5735941458038497,
+        "activity_duty": 0.011666666666666667
+      }
+    },
+    {
+      "day": 13,
+      "hour": 3,
+      "score": 2.171,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.01,
+      "nh3_mg_l": 0.0029,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.48349369773842,
+        "b_aerator_db": -37.69645222204572,
+        "b_motion_db": -37.86301793238207,
+        "b_transient_db": -38.23032599609946,
+        "motion_ratio": 0.3380662440631871,
+        "transient_rate": 10.0,
+        "spectral_centroid": 1011.6077738755874,
+        "spectral_flatness": 0.5611726675620333,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 13,
+      "hour": 9,
+      "score": 2.483,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.41,
+      "nh3_mg_l": 0.0061,
+      "driver": "spectral_flatness",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.2854173521252,
+        "b_aerator_db": -27.22260920351824,
+        "b_motion_db": -36.04787386397274,
+        "b_transient_db": -38.96964078788011,
+        "motion_ratio": 0.10940522566751557,
+        "transient_rate": 73.0,
+        "spectral_centroid": 323.7531033780094,
+        "spectral_flatness": 0.15357376701254807,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 13,
+      "hour": 15,
+      "score": 1.22,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.91,
+      "nh3_mg_l": 0.0563,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.239758002230836,
+        "b_aerator_db": -27.211759872870665,
+        "b_motion_db": -35.75456684935846,
+        "b_transient_db": -38.830352746483044,
+        "motion_ratio": 0.11571261651444327,
+        "transient_rate": 83.0,
+        "spectral_centroid": 330.889717542532,
+        "spectral_flatness": 0.15875895772691942,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 13,
+      "hour": 21,
+      "score": 0.676,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.44,
+      "nh3_mg_l": 0.0124,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.34990427834185,
+        "b_aerator_db": -37.722929533958606,
+        "b_motion_db": -37.486233915187476,
+        "b_transient_db": -38.071976272901956,
+        "motion_ratio": 0.3545112430099395,
+        "transient_rate": 19.0,
+        "spectral_centroid": 1015.7385956084726,
+        "spectral_flatness": 0.5752813016261435,
+        "activity_duty": 0.006666666666666667
+      }
+    },
+    {
+      "day": 14,
+      "hour": 3,
+      "score": 1.979,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.21,
+      "nh3_mg_l": 0.003,
+      "driver": "activity_duty",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.47066295610695,
+        "b_aerator_db": -37.766998359527406,
+        "b_motion_db": -37.75360267375498,
+        "b_transient_db": -38.20122352509779,
+        "motion_ratio": 0.3449482635817052,
+        "transient_rate": 12.0,
+        "spectral_centroid": 994.3712877472832,
+        "spectral_flatness": 0.5659683532333613,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 14,
+      "hour": 9,
+      "score": 0.493,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.11,
+      "nh3_mg_l": 0.0073,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.213829445406272,
+        "b_aerator_db": -27.229578444862184,
+        "b_motion_db": -35.5647034518377,
+        "b_transient_db": -38.62076491640663,
+        "motion_ratio": 0.12032983220976529,
+        "transient_rate": 87.0,
+        "spectral_centroid": 338.89755778382244,
+        "spectral_flatness": 0.16543399937274225,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 14,
+      "hour": 15,
+      "score": 1.912,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.63,
+      "nh3_mg_l": 0.0532,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.26810238691899,
+        "b_aerator_db": -27.233754070632145,
+        "b_motion_db": -35.88588287231078,
+        "b_transient_db": -38.871789906010925,
+        "motion_ratio": 0.11319061671299552,
+        "transient_rate": 70.0,
+        "spectral_centroid": 328.9316896870961,
+        "spectral_flatness": 0.15735437993292176,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 14,
+      "hour": 21,
+      "score": 0.207,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.13,
+      "nh3_mg_l": 0.0137,
+      "driver": null,
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.27433628313706,
+        "b_aerator_db": -37.685455939345026,
+        "b_motion_db": -37.378481090300234,
+        "b_transient_db": -38.03819804573606,
+        "motion_ratio": 0.35831683184228913,
+        "transient_rate": 22.0,
+        "spectral_centroid": 1019.2022743687552,
+        "spectral_flatness": 0.5722639106946966,
+        "activity_duty": 0.011666666666666667
+      }
+    },
+    {
+      "day": 15,
+      "hour": 3,
+      "score": 1.882,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.38,
+      "nh3_mg_l": 0.0023,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.60516545013812,
+        "b_aerator_db": -37.79680151127409,
+        "b_motion_db": -38.05248798862516,
+        "b_transient_db": -38.25861929716746,
+        "motion_ratio": 0.331753426603038,
+        "transient_rate": 7.0,
+        "spectral_centroid": 989.4658351290249,
+        "spectral_flatness": 0.5630543720108605,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 15,
+      "hour": 9,
+      "score": 1.498,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 6.02,
+      "nh3_mg_l": 0.0051,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.235552062849365,
+        "b_aerator_db": -27.237265727144603,
+        "b_motion_db": -35.62642391004286,
+        "b_transient_db": -38.715486043852884,
+        "motion_ratio": 0.1191600530609012,
+        "transient_rate": 67.0,
+        "spectral_centroid": 334.8057592452853,
+        "spectral_flatness": 0.1636021650779099,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 15,
+      "hour": 15,
+      "score": 0.717,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 7.14,
+      "nh3_mg_l": 0.038,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -26.218083524116583,
+        "b_aerator_db": -27.222817578238665,
+        "b_motion_db": -35.579382452527994,
+        "b_transient_db": -38.71779775204396,
+        "motion_ratio": 0.11997704066800215,
+        "transient_rate": 82.0,
+        "spectral_centroid": 336.4503484123854,
+        "spectral_flatness": 0.16369087389278658,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 15,
+      "hour": 21,
+      "score": 1.733,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.57,
+      "nh3_mg_l": 0.0203,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.44620359292124,
+        "b_aerator_db": -37.74603079479938,
+        "b_motion_db": -37.69704042443391,
+        "b_transient_db": -38.189784674780746,
+        "motion_ratio": 0.34703856461054156,
+        "transient_rate": 12.0,
+        "spectral_centroid": 994.0544275253206,
+        "spectral_flatness": 0.5674892939407351,
+        "activity_duty": 0.005
+      }
+    },
+    {
+      "day": 16,
+      "hour": 3,
+      "score": 1.108,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.0,
+      "nh3_mg_l": 0.0034,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.56257523306926,
+        "b_aerator_db": -37.761688670727466,
+        "b_motion_db": -37.91132236865744,
+        "b_transient_db": -38.275851108292315,
+        "motion_ratio": 0.33846157756631734,
+        "transient_rate": 9.0,
+        "spectral_centroid": 983.7161234991667,
+        "spectral_flatness": 0.5664430991457243,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 16,
+      "hour": 9,
+      "score": 4.076,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 6.5,
+      "nh3_mg_l": 0.0045,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.1 sigma",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -26.29327460146002,
+        "b_aerator_db": -27.17569261373125,
+        "b_motion_db": -36.318304419584145,
+        "b_transient_db": -39.22222960603626,
+        "motion_ratio": 0.10287167819175914,
+        "transient_rate": 42.0,
+        "spectral_centroid": 308.67955811782554,
+        "spectral_flatness": 0.1439049844456243,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 16,
+      "hour": 15,
+      "score": 4.115,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 7.8,
+      "nh3_mg_l": 0.0407,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.1 sigma",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -26.331376291242698,
+        "b_aerator_db": -27.21294003227158,
+        "b_motion_db": -36.40087588993953,
+        "b_transient_db": -39.28816472510177,
+        "motion_ratio": 0.10194792821396793,
+        "transient_rate": 37.0,
+        "spectral_centroid": 305.1958112380992,
+        "spectral_flatness": 0.1428912438511385,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 16,
+      "hour": 21,
+      "score": 2.579,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.15,
+      "nh3_mg_l": 0.0124,
+      "driver": "motion_ratio",
+      "reasons": [
+        "acoustic deviation 2.6 sigma",
+        "water quality within range",
+        "largest change in motion_ratio"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -32.53457093736688,
+        "b_aerator_db": -37.70315595881365,
+        "b_motion_db": -37.929422003233796,
+        "b_transient_db": -38.23583842547815,
+        "motion_ratio": 0.3349682853771855,
+        "transient_rate": 9.0,
+        "spectral_centroid": 986.3687100822636,
+        "spectral_flatness": 0.5637218953551939,
+        "activity_duty": 0.005
+      }
+    },
+    {
+      "day": 17,
+      "hour": 3,
+      "score": 1.091,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.4,
+      "nh3_mg_l": 0.0026,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.61708747019541,
+        "b_aerator_db": -37.82927859877081,
+        "b_motion_db": -38.02684016744826,
+        "b_transient_db": -38.32736382967677,
+        "motion_ratio": 0.33560621900629856,
+        "transient_rate": 8.0,
+        "spectral_centroid": 1008.8770677943035,
+        "spectral_flatness": 0.5635198384330934,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 17,
+      "hour": 9,
+      "score": 4.196,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.81,
+      "nh3_mg_l": 0.0048,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.2 sigma",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -26.31257719891024,
+        "b_aerator_db": -27.192989952921387,
+        "b_motion_db": -36.303663243821134,
+        "b_transient_db": -39.273360848268545,
+        "motion_ratio": 0.10359471137140985,
+        "transient_rate": 38.0,
+        "spectral_centroid": 306.8661757996288,
+        "spectral_flatness": 0.14308461666584385,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 17,
+      "hour": 15,
+      "score": 4.114,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 7.48,
+      "nh3_mg_l": 0.0461,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.1 sigma",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -26.333018964798647,
+        "b_aerator_db": -27.210104031273165,
+        "b_motion_db": -36.39206814861723,
+        "b_transient_db": -39.30074223684913,
+        "motion_ratio": 0.10209285270926416,
+        "transient_rate": 36.0,
+        "spectral_centroid": 305.9867793971567,
+        "spectral_flatness": 0.1432448524936208,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 17,
+      "hour": 21,
+      "score": 2.653,
+      "level": "amber_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.38,
+      "nh3_mg_l": 0.0059,
+      "driver": "motion_ratio",
+      "reasons": [
+        "acoustic deviation 2.7 sigma",
+        "water quality within range",
+        "largest change in motion_ratio"
+      ],
+      "action": "Inspect fish and feeding response. Hold treatment.",
+      "features": {
+        "rms_db": -32.59613770405123,
+        "b_aerator_db": -37.76267457834887,
+        "b_motion_db": -37.98407656664804,
+        "b_transient_db": -38.333314262699524,
+        "motion_ratio": 0.3361305098668488,
+        "transient_rate": 9.0,
+        "spectral_centroid": 987.3015462768045,
+        "spectral_flatness": 0.5593822513710032,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 18,
+      "hour": 3,
+      "score": 1.066,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 3.94,
+      "nh3_mg_l": 0.003,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.57634067468088,
+        "b_aerator_db": -37.85377871008085,
+        "b_motion_db": -37.90978599869733,
+        "b_transient_db": -38.252390136614935,
+        "motion_ratio": 0.3404691649285948,
+        "transient_rate": 7.0,
+        "spectral_centroid": 1022.7068274449362,
+        "spectral_flatness": 0.5669746424802862,
+        "activity_duty": 0.005
+      }
+    },
+    {
+      "day": 18,
+      "hour": 9,
+      "score": 4.233,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.55,
+      "nh3_mg_l": 0.0073,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.2 sigma sustained 3 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.294929042943544,
+        "b_aerator_db": -27.172224766081513,
+        "b_motion_db": -36.29297495169193,
+        "b_transient_db": -39.22458449872235,
+        "motion_ratio": 0.10334446970894111,
+        "transient_rate": 36.0,
+        "spectral_centroid": 311.01463249722275,
+        "spectral_flatness": 0.14449196858820648,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 18,
+      "hour": 15,
+      "score": 4.007,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 7.94,
+      "nh3_mg_l": 0.0539,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 4.0 sigma sustained 3 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.31110574414191,
+        "b_aerator_db": -27.20402085211996,
+        "b_motion_db": -36.27713153041391,
+        "b_transient_db": -39.26131733334492,
+        "motion_ratio": 0.10437160639361517,
+        "transient_rate": 32.0,
+        "spectral_centroid": 312.61881989525926,
+        "spectral_flatness": 0.144994977078772,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 18,
+      "hour": 21,
+      "score": 3.153,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.28,
+      "nh3_mg_l": 0.0101,
+      "driver": "motion_ratio",
+      "reasons": [
+        "acoustic deviation 3.2 sigma sustained 3 days",
+        "water quality within range",
+        "largest change in motion_ratio"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -32.581870585567664,
+        "b_aerator_db": -37.73322632869875,
+        "b_motion_db": -38.043447301161024,
+        "b_transient_db": -38.28469032805951,
+        "motion_ratio": 0.3311246835704777,
+        "transient_rate": 6.0,
+        "spectral_centroid": 992.8256644725177,
+        "spectral_flatness": 0.5598240589568835,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 19,
+      "hour": 3,
+      "score": 1.001,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 4.68,
+      "nh3_mg_l": 0.0022,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.56706747758771,
+        "b_aerator_db": -37.72851465839116,
+        "b_motion_db": -37.98191913112559,
+        "b_transient_db": -38.29587661404246,
+        "motion_ratio": 0.33440966308227066,
+        "transient_rate": 6.0,
+        "spectral_centroid": 999.3646471894269,
+        "spectral_flatness": 0.561197453213735,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 19,
+      "hour": 9,
+      "score": 2.604,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 6.18,
+      "nh3_mg_l": 0.0071,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 2.6 sigma sustained 4 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.264416952110025,
+        "b_aerator_db": -27.203032884205413,
+        "b_motion_db": -35.970491830960064,
+        "b_transient_db": -38.93564873621574,
+        "motion_ratio": 0.110688362183503,
+        "transient_rate": 55.0,
+        "spectral_centroid": 322.2348906126944,
+        "spectral_flatness": 0.15422470236219196,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 19,
+      "hour": 15,
+      "score": 2.921,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 7.35,
+      "nh3_mg_l": 0.0385,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 2.9 sigma sustained 4 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.309777530069617,
+        "b_aerator_db": -27.235767840049366,
+        "b_motion_db": -36.11677683430115,
+        "b_transient_db": -39.08010710924884,
+        "motion_ratio": 0.10829498238922726,
+        "transient_rate": 47.0,
+        "spectral_centroid": 317.4613040419153,
+        "spectral_flatness": 0.15098243800017075,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 19,
+      "hour": 21,
+      "score": 2.421,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 5.61,
+      "nh3_mg_l": 0.0162,
+      "driver": "motion_ratio",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.54438032901342,
+        "b_aerator_db": -37.754934749496115,
+        "b_motion_db": -37.92966548565913,
+        "b_transient_db": -38.26331947793663,
+        "motion_ratio": 0.33702897769697837,
+        "transient_rate": 10.0,
+        "spectral_centroid": 992.0549430370595,
+        "spectral_flatness": 0.5631437923934454,
+        "activity_duty": 0.0033333333333333335
+      }
+    },
+    {
+      "day": 20,
+      "hour": 3,
+      "score": 0.984,
+      "level": "green",
+      "water_status": "ok",
+      "do_mg_l": 3.7,
+      "nh3_mg_l": 0.0023,
+      "driver": "transient_rate",
+      "reasons": [],
+      "action": "No action.",
+      "features": {
+        "rms_db": -32.60848864366606,
+        "b_aerator_db": -37.8299852516199,
+        "b_motion_db": -37.98828946635308,
+        "b_transient_db": -38.27431300913618,
+        "motion_ratio": 0.33631692243302685,
+        "transient_rate": 6.0,
+        "spectral_centroid": 1007.3185095737351,
+        "spectral_flatness": 0.5658617855442286,
+        "activity_duty": 0.0016666666666666668
+      }
+    },
+    {
+      "day": 20,
+      "hour": 9,
+      "score": 3.456,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.51,
+      "nh3_mg_l": 0.009,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 3.5 sigma sustained 5 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.267447524336177,
+        "b_aerator_db": -27.198007496557768,
+        "b_motion_db": -36.07806179361449,
+        "b_transient_db": -39.05321688183479,
+        "motion_ratio": 0.10833103490392838,
+        "transient_rate": 41.0,
+        "spectral_centroid": 320.23385139239383,
+        "spectral_flatness": 0.15080630955462224,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 20,
+      "hour": 15,
+      "score": 3.511,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 7.94,
+      "nh3_mg_l": 0.0534,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 3.5 sigma sustained 5 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -26.308007468906727,
+        "b_aerator_db": -27.207528298303654,
+        "b_motion_db": -36.24095815014699,
+        "b_transient_db": -39.14787044463371,
+        "motion_ratio": 0.10507835806383818,
+        "transient_rate": 41.0,
+        "spectral_centroid": 313.89330751625664,
+        "spectral_flatness": 0.14729342437448184,
+        "activity_duty": 0.0
+      }
+    },
+    {
+      "day": 20,
+      "hour": 21,
+      "score": 2.793,
+      "level": "red_bio",
+      "water_status": "ok",
+      "do_mg_l": 5.32,
+      "nh3_mg_l": 0.0144,
+      "driver": "transient_rate",
+      "reasons": [
+        "acoustic deviation 2.8 sigma sustained 5 days",
+        "water quality within range",
+        "largest change in transient_rate"
+      ],
+      "action": "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+      "features": {
+        "rms_db": -32.59605178773071,
+        "b_aerator_db": -37.76314815427074,
+        "b_motion_db": -38.04036860149544,
+        "b_transient_db": -38.31768742449497,
+        "motion_ratio": 0.3328834180635932,
+        "transient_rate": 6.0,
+        "spectral_centroid": 1001.761415789574,
+        "spectral_flatness": 0.5578556848390379,
+        "activity_duty": 0.0
+      }
+    }
+  ]
+}

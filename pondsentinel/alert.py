@@ -1,0 +1,304 @@
+"""
+Alert decisions and farmer-facing messages.
+
+The system screens. It does not diagnose. Every message here is written so a
+farmer reading it on a feature phone knows three things: what was noticed,
+what to do in the next hour, and what not to do yet. "What not to do yet" is
+deliberate - the commonest response to a sick pond in the region is to dose
+the whole pond with whatever antibiotic the input shop has, and that habit is
+one of the things this project exists to change.
+
+Every alert asks the farmer a question back. The reply is an input to the
+model, not a courtesy. A farmer who answers "no dead fish, but they are not
+eating" has given the system a label it could not have obtained any other
+way, and has become a participant in the model rather than its subject.
+
+LANGUAGE NOTE: the English is final. The Yoruba and Nigerian Pidgin strings
+below are first drafts and are marked for review by the pilot farmer advisory
+group before any field deployment. Alert wording that is merely grammatical
+is not good enough - it has to be the words farmers actually use for these
+conditions, and only farmers can supply those.
+
+ENCODING NOTE: the Yoruba strings are written without tone marks on purpose.
+An SMS in the GSM 7-bit alphabet carries 160 characters; a single character
+outside it forces the whole message into UCS-2, which carries 70. Correctly
+accented Yoruba would therefore cost three segments where unaccented Yoruba
+costs one, on every alert, to every farmer, forever. The advisory group will
+be asked to decide this trade-off themselves rather than have it decided for
+them - and if they want the tone marks, the project pays for the segments.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+# Alert levels, in order of escalation.
+GREEN = "green"
+AMBER_WATER = "amber_water"
+AMBER_BIO = "amber_bio"
+RED_BIO = "red_bio"
+
+LEVEL_LABEL = {
+    GREEN: "Normal",
+    AMBER_WATER: "Water quality - act now",
+    AMBER_BIO: "Unexplained change - inspect",
+    RED_BIO: "Sustained change - sample now",
+}
+
+
+@dataclass
+class Alert:
+    pond_id: str
+    day: int
+    hour: int
+    level: str
+    score: float
+    reasons: list[str]
+    driver: str | None
+    action: str
+    question: str | None
+
+    @property
+    def is_actionable(self) -> bool:
+        return self.level != GREEN
+
+
+MESSAGES = {
+    AMBER_WATER: {
+        "en": (
+            "PondSentinel {pond}: water problem detected ({why}). "
+            "Start aerator or change water now. This is not a disease alert. "
+            "Any fish at the surface gulping? Reply 1 yes 2 no."
+        ),
+        "pcm": (
+            "PondSentinel {pond}: water get problem ({why}). "
+            "Put aerator or change the water now now. Na no be sickness alert. "
+            "Fish dey for top dey open mouth? Reply 1 yes 2 no."
+        ),
+        "yo": (
+            "PondSentinel {pond}: omi ni isoro ({why}). "
+            "Tan ero afefe tabi pada omi ni bayi. Eyi ki se ikilo arun. "
+            "Nje eja wa loke omi ti won n mi? Da pada 1 beeni 2 beeko."
+        ),
+    },
+    AMBER_BIO: {
+        "en": (
+            "PondSentinel {pond}: the pond sounds quieter than normal for this "
+            "time of day and the water tests are fine. Walk the pond and look "
+            "at the fish. Do not treat yet. "
+            "Any dead fish or fish not eating? Reply 1 yes 2 no."
+        ),
+        "pcm": (
+            "PondSentinel {pond}: the pond quiet pass as e dey normally do this "
+            "time, and water test okay. Waka go look the fish well well. "
+            "No give medicine yet. "
+            "Any fish don die or dem no dey chop? Reply 1 yes 2 no."
+        ),
+        "yo": (
+            "PondSentinel {pond}: adagun naa dake ju bi o ti maa n ri ni akoko "
+            "yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. "
+            "Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
+        ),
+    },
+    RED_BIO: {
+        "en": (
+            "PondSentinel {pond}: change has lasted {days} days with normal "
+            "water. Take fish and water samples today for the laboratory. "
+            "Do not use antibiotics before the result - it may be a parasite, "
+            "and blanket dosing costs money and breeds resistance. "
+            "Can an officer reach the farm today? Reply 1 yes 2 no."
+        ),
+        "pcm": (
+            "PondSentinel {pond}: the change don tey reach {days} days and water "
+            "still okay. Carry fish and water sample go laboratory today. "
+            "No use antibiotic before result comot - e fit be parasite, and to "
+            "dey pour medicine anyhow dey waste money and dey breed resistance. "
+            "Officer fit reach the farm today? Reply 1 yes 2 no."
+        ),
+        "yo": (
+            "PondSentinel {pond}: iyipada naa ti to ojo {days} ti omi si dara. "
+            "Mu apere eja ati omi lo si ile-iwosan loni. "
+            "Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun "
+            "fun gbogbo won n na owo o si n mu resistance wa. "
+            "Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
+        ),
+    },
+}
+
+# Reason fragments, localised. Interpolating an English laboratory phrase into
+# a Yoruba sentence would produce exactly the half-translated interface that
+# makes people distrust a tool, so the reasons are translated too.
+REASON_TERMS = {
+    "dissolved oxygen critical": {
+        "pcm": "oxygen for water don low well well",
+        "yo": "ategun inu omi ti dinku pupo",
+    },
+    "dissolved oxygen low": {
+        "pcm": "oxygen for water low",
+        "yo": "ategun inu omi ti dinku",
+    },
+    "un-ionised ammonia critical": {
+        "pcm": "ammonia don high well well",
+        "yo": "ammonia ti po ju",
+    },
+    "un-ionised ammonia high": {
+        "pcm": "ammonia high",
+        "yo": "ammonia ti po",
+    },
+    "water temperature high": {
+        "pcm": "water hot pass normal",
+        "yo": "omi gbona ju",
+    },
+    "water temperature low": {
+        "pcm": "water cold pass normal",
+        "yo": "omi tutu ju",
+    },
+    "pH out of range": {
+        "pcm": "pH no dey range",
+        "yo": "pH ko si ni ipele to ye",
+    },
+    "acoustic change consistent with water conditions": {
+        "pcm": "the sound change fit na because of the water",
+        "yo": "iyipada ohun le je nitori omi",
+    },
+}
+
+
+def localise_reason(reason: str, lang: str) -> str:
+    """Translate a reason string, keeping its measured value attached."""
+    if lang == "en":
+        return reason
+    for term, translations in REASON_TERMS.items():
+        if reason.startswith(term):
+            tail = reason[len(term):]          # e.g. " at 1.2 mg/L"
+            tail = tail.replace(" at ", " - ") if tail else ""
+            return translations.get(lang, term) + tail
+    return reason
+
+
+ACTIONS = {
+    GREEN: "No action.",
+    AMBER_WATER: "Aerate or exchange water. Re-test in 2 hours.",
+    AMBER_BIO: "Inspect fish and feeding response. Hold treatment.",
+    RED_BIO: "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
+}
+
+
+def decide(
+    pond_id: str,
+    day: int,
+    hour: int,
+    deviation_score: float,
+    acoustic_flag: bool,
+    sustained_days: int,
+    water_status: str,
+    water_reasons: list[str],
+    water_explains: bool,
+    driver: str | None,
+) -> Alert:
+    """Combine the acoustic and water evidence into one decision.
+
+    Order matters. Water is resolved first, because a hypoxic pond needs an
+    aerator within the hour and sending its farmer to collect laboratory
+    samples instead would be a dangerous error. Only a pond whose water is
+    sound and whose sound has changed anyway becomes a biological question.
+    """
+    reasons: list[str] = []
+
+    if water_status == "alarm":
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
+            score=deviation_score, reasons=list(water_reasons), driver=driver,
+            action=ACTIONS[AMBER_WATER],
+            question="fish gulping at surface?",
+        )
+
+    if acoustic_flag and water_explains:
+        # Something changed, but the chemistry accounts for it. Treat as a
+        # water event and say so, rather than spending the farmer's trust on
+        # a disease alert that the meter already explains.
+        reasons = list(water_reasons) + ["acoustic change consistent with water conditions"]
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
+            score=deviation_score, reasons=reasons, driver=driver,
+            action=ACTIONS[AMBER_WATER],
+            question="fish gulping at surface?",
+        )
+
+    if acoustic_flag and sustained_days >= 3:
+        reasons = [
+            f"acoustic deviation {deviation_score:.1f} sigma sustained {sustained_days} days",
+            "water quality within range",
+        ]
+        if driver:
+            reasons.append(f"largest change in {driver}")
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour, level=RED_BIO,
+            score=deviation_score, reasons=reasons, driver=driver,
+            action=ACTIONS[RED_BIO],
+            question="can an officer reach the farm today?",
+        )
+
+    if acoustic_flag:
+        reasons = [
+            f"acoustic deviation {deviation_score:.1f} sigma",
+            "water quality within range",
+        ]
+        if driver:
+            reasons.append(f"largest change in {driver}")
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour, level=AMBER_BIO,
+            score=deviation_score, reasons=reasons, driver=driver,
+            action=ACTIONS[AMBER_BIO],
+            question="any dead fish or fish not eating?",
+        )
+
+    if water_status == "watch":
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
+            score=deviation_score, reasons=list(water_reasons), driver=driver,
+            action=ACTIONS[AMBER_WATER],
+            question=None,
+        )
+
+    return Alert(
+        pond_id=pond_id, day=day, hour=hour, level=GREEN,
+        score=deviation_score, reasons=[], driver=driver,
+        action=ACTIONS[GREEN], question=None,
+    )
+
+
+def render(alert: Alert, lang: str = "en", days: int = 0) -> str:
+    """Render an alert as an SMS body. Returns '' for green."""
+    if alert.level == GREEN:
+        return ""
+    template = MESSAGES[alert.level].get(lang, MESSAGES[alert.level]["en"])
+    reasons = [localise_reason(r, lang) for r in alert.reasons[:2]]
+    why = "; ".join(reasons) if reasons else "sensor reading"
+    text = template.format(pond=alert.pond_id, why=why, days=max(days, 1))
+    return text
+
+
+# The GSM 7-bit default alphabet. Anything outside it pushes the whole message
+# into UCS-2 at 70 characters a segment instead of 160.
+GSM7 = set(
+    "@£$¥èéùìòÇ\nØø\rÅå"
+    "Δ_ΦΓΛΩΠΨΣΘΞÆæßÉ"
+    " !\"#¤%&'()*+,-./0123456789:;<=>?"
+    "¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§"
+    "¿abcdefghijklmnopqrstuvwxyzäöñüà"
+)
+
+
+def sms_segments(text: str) -> int:
+    """How many SMS segments this message costs.
+
+    Airtime is a real project cost and a farmer who pays to receive alerts
+    will eventually stop reading them, so this is checked in tests rather
+    than discovered after deployment.
+    """
+    if all(ch in GSM7 for ch in text):
+        single, multi = 160, 153
+    else:
+        single, multi = 70, 67
+    return 1 if len(text) <= single else -(-len(text) // multi)
