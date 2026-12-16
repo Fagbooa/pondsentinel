@@ -103,7 +103,7 @@ def test_flagged_recordings_do_not_poison_the_baseline():
 def test_alerts_always_ask_the_farmer_something():
     """The reply is a training label. An alert that does not ask is a
     broadcast, and this project is not building a broadcast system."""
-    for level in (alert_mod.AMBER_WATER, alert_mod.AMBER_BIO, alert_mod.RED_BIO):
+    for level in alert_mod.MESSAGES:
         body = alert_mod.MESSAGES[level]["en"]
         assert "Reply 1" in body, level
 

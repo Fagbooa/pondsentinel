@@ -70,30 +70,31 @@ def main() -> int:
                 write_wav(os.path.join(outdir, EXAMPLE_CLIPS[(sd.day, hour)]), clip, SR)
 
             if obs.alert.is_actionable:
-                days = monitor._sustained_days(sd.day)
-                body_en = alert_mod.render(obs.alert, "en", days=days)
+                body_en = monitor.render_message(obs, "en")
                 record = {
                     "day": sd.day,
                     "hour": hour,
                     "level": obs.alert.level,
-                    "label": alert_mod.LEVEL_LABEL[obs.alert.level],
+                    "label": obs.alert.label,
+                    "notify": obs.notify,
                     "score": round(obs.deviation.score, 2),
                     "scenario_note": sd.note,
                     "sms": {
                         "en": body_en,
-                        "pcm": alert_mod.render(obs.alert, "pcm", days=days),
-                        "yo": alert_mod.render(obs.alert, "yo", days=days),
+                        "pcm": monitor.render_message(obs, "pcm"),
+                        "yo": monitor.render_message(obs, "yo"),
                     },
                     "segments": alert_mod.sms_segments(body_en),
                 }
                 sent.append(record)
-                print(f"  day {sd.day:>2} {hour:02d}:00  {alert_mod.LEVEL_LABEL[obs.alert.level]:<28}"
-                      f" score {obs.deviation.score:>5.2f}   {sd.note}")
+                print(f"  day {sd.day:>2} {hour:02d}:00  {obs.alert.label:<28}"
+                      f" score {obs.deviation.score:>5.2f}"
+                      f"  {'SMS' if obs.notify else ' - '}   {sd.note}")
 
     print("\n--- Messages the farmer would have received ---")
     seen: set[str] = set()
     for r in sent:
-        if r["level"] in seen:
+        if r["level"] in seen or not r["notify"]:
             continue
         seen.add(r["level"])
         print(f"\n[day {r['day']}] {r['label']}  ({r['segments']} SMS segment(s))")
@@ -107,6 +108,7 @@ def main() -> int:
         "note": "ALL FIGURES BELOW COME FROM SIMULATED INPUT - see pondsentinel/simulate.py",
         "observations": len(monitor.observations),
         "alerts": len(sent),
+        "sms_sent": sum(1 for r in sent if r["notify"]),
         "water_alerts": sum(1 for r in sent if r["level"] == alert_mod.AMBER_WATER),
         "bio_alerts": sum(1 for r in sent if r["level"] in (alert_mod.AMBER_BIO, alert_mod.RED_BIO)),
         "first_bio_alert_day": first_bio.day if first_bio else None,
@@ -151,6 +153,7 @@ def _figure(monitor, scenario, outdir: str) -> None:
     scores = [o.deviation.score for o in monitor.observations]
     colours = {
         alert_mod.GREEN: "#9aa5b1",
+        alert_mod.CHECK_WATER: "#7a5fb0",
         alert_mod.AMBER_WATER: "#2f6fb3",
         alert_mod.AMBER_BIO: "#d98324",
         alert_mod.RED_BIO: "#b3322c",

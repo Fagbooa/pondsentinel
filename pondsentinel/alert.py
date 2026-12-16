@@ -30,20 +30,29 @@ them - and if they want the tone marks, the project pays for the segments.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 # Alert levels, in order of escalation.
 GREEN = "green"
+CHECK_WATER = "check_water"   # sounds wrong, oxygen unknown: cannot say which
 AMBER_WATER = "amber_water"
 AMBER_BIO = "amber_bio"
 RED_BIO = "red_bio"
 
 LEVEL_LABEL = {
     GREEN: "Normal",
+    CHECK_WATER: "Change heard, oxygen unknown - check water",
     AMBER_WATER: "Water quality - act now",
     AMBER_BIO: "Unexplained change - inspect",
     RED_BIO: "Sustained change - sample now",
 }
+
+
+# An out-of-range reading that is not yet an emergency keeps the AMBER_WATER
+# level but not its words: telling a farmer to change the water "now" over a
+# mild reading spends the urgency that the real emergency will need.
+WATER_WATCH = "amber_water_watch"   # message key, not a level
+WATER_WATCH_LABEL = "Water quality - keep watch"
 
 
 @dataclass
@@ -57,13 +66,71 @@ class Alert:
     driver: str | None
     action: str
     question: str | None
+    urgent: bool = False           # must be acted on within the hour
+    unmeasured: list[str] = field(default_factory=list)   # water tests not available
 
     @property
     def is_actionable(self) -> bool:
         return self.level != GREEN
 
+    @property
+    def message_key(self) -> str:
+        """Which message this alert sends. Also what the resend limit counts."""
+        if self.level == AMBER_WATER and not self.urgent:
+            return WATER_WATCH
+        return self.level
+
+    @property
+    def label(self) -> str:
+        if self.message_key == WATER_WATCH:
+            return WATER_WATCH_LABEL
+        return LEVEL_LABEL[self.level]
+
 
 MESSAGES = {
+    CHECK_WATER: {
+        "en": (
+            "PondSentinel {pond}: the pond sounds different from normal but "
+            "there is no oxygen reading, so we cannot say why. Check the water "
+            "first. If fish are gulping, aerate or change water now. "
+            "Do not treat yet. "
+            "Any fish at the surface gulping? Reply 1 yes 2 no."
+        ),
+        "pcm": (
+            "PondSentinel {pond}: the pond no dey sound as e dey normally do, "
+            "but we no get oxygen reading, so we no fit talk wetin cause am. "
+            "Check the water first. If fish dey open mouth for top, put aerator "
+            "or change the water now now. No give medicine yet. "
+            "Fish dey for top dey open mouth? Reply 1 yes 2 no."
+        ),
+        "yo": (
+            "PondSentinel {pond}: iro adagun naa yato si ti tele, sugbon a ko "
+            "ni iwon ategun inu omi, a ko le so idi re. Koko ye omi naa wo. "
+            "Ti eja ba n mi loke omi, tan ero afefe tabi pada omi ni bayi. "
+            "Ma fun won ni oogun sibe. "
+            "Nje eja wa loke omi ti won n mi? Da pada 1 beeni 2 beeko."
+        ),
+    },
+    WATER_WATCH: {
+        "en": (
+            "PondSentinel {pond}: keep an eye on the water ({why}). "
+            "Test again this evening and before sunrise, and be ready to "
+            "aerate or change water. This is not a disease alert. "
+            "Any fish at the surface gulping? Reply 1 yes 2 no."
+        ),
+        "pcm": (
+            "PondSentinel {pond}: make you dey watch the water ({why}). "
+            "Test am again this evening and before day break, and ready to put "
+            "aerator or change the water. Na no be sickness alert. "
+            "Fish dey for top dey open mouth? Reply 1 yes 2 no."
+        ),
+        "yo": (
+            "PondSentinel {pond}: e maa so omi naa ({why}). "
+            "Tun omi wo ni irole yii ati ki ile to mo, ki e si mura lati tan "
+            "ero afefe tabi pada omi. Eyi ki se ikilo arun. "
+            "Nje eja wa loke omi ti won n mi? Da pada 1 beeni 2 beeko."
+        ),
+    },
     AMBER_WATER: {
         "en": (
             "PondSentinel {pond}: water problem detected ({why}). "
@@ -83,45 +150,61 @@ MESSAGES = {
     },
     AMBER_BIO: {
         "en": (
-            "PondSentinel {pond}: the pond sounds quieter than normal for this "
-            "time of day and the water tests are fine. Walk the pond and look "
+            "PondSentinel {pond}: the pond sounds different from normal for this "
+            "time of day and {water}. Walk the pond and look "
             "at the fish. Do not treat yet. "
             "Any dead fish or fish not eating? Reply 1 yes 2 no."
         ),
         "pcm": (
-            "PondSentinel {pond}: the pond quiet pass as e dey normally do this "
-            "time, and water test okay. Waka go look the fish well well. "
+            "PondSentinel {pond}: the pond no dey sound as e dey normally do this "
+            "time, and {water}. Waka go look the fish well well. "
             "No give medicine yet. "
             "Any fish don die or dem no dey chop? Reply 1 yes 2 no."
         ),
         "yo": (
-            "PondSentinel {pond}: adagun naa dake ju bi o ti maa n ri ni akoko "
-            "yii, omi si dara. Lo wo eja naa. Ma fun won ni oogun sibe. "
+            "PondSentinel {pond}: iro adagun naa yato si bi o ti maa n ri ni akoko "
+            "yii, {water}. Lo wo eja naa. Ma fun won ni oogun sibe. "
             "Nje eja ku tabi won ko jeun? Da pada 1 beeni 2 beeko."
         ),
     },
     RED_BIO: {
         "en": (
-            "PondSentinel {pond}: change has lasted {days} days with normal "
-            "water. Take fish and water samples today for the laboratory. "
+            "PondSentinel {pond}: change has lasted {days} days and {water}. "
+            "Take fish and water samples today for the laboratory. "
             "Do not use antibiotics before the result - it may be a parasite, "
             "and blanket dosing costs money and breeds resistance. "
             "Can an officer reach the farm today? Reply 1 yes 2 no."
         ),
         "pcm": (
-            "PondSentinel {pond}: the change don tey reach {days} days and water "
-            "still okay. Carry fish and water sample go laboratory today. "
+            "PondSentinel {pond}: the change don tey reach {days} days and {water}. "
+            "Carry fish and water sample go laboratory today. "
             "No use antibiotic before result comot - e fit be parasite, and to "
             "dey pour medicine anyhow dey waste money and dey breed resistance. "
             "Officer fit reach the farm today? Reply 1 yes 2 no."
         ),
         "yo": (
-            "PondSentinel {pond}: iyipada naa ti to ojo {days} ti omi si dara. "
+            "PondSentinel {pond}: iyipada naa ti to ojo {days}, {water}. "
             "Mu apere eja ati omi lo si ile-iwosan loni. "
             "Ma lo oogun aporo ki abajade to jade - o le je kokoro, bibo oogun "
             "fun gbogbo won n na owo o si n mu resistance wa. "
             "Nje osise le de oko loni? Da pada 1 beeni 2 beeko."
         ),
+    },
+}
+
+# What the biological messages may claim about the water. "Fine" is only said
+# when ammonia was checked as well as oxygen. (Oxygen is always known here: a
+# pond without an oxygen reading gets CHECK_WATER instead.)
+WATER_CLAUSE = {
+    "full": {
+        "en": "the water tests are fine",
+        "pcm": "water test okay",
+        "yo": "omi si dara",
+    },
+    "no_ammonia": {
+        "en": "oxygen is fine (ammonia not checked)",
+        "pcm": "oxygen okay (nobody check ammonia)",
+        "yo": "ategun inu omi dara (a ko ye ammonia wo)",
     },
 }
 
@@ -176,8 +259,19 @@ def localise_reason(reason: str, lang: str) -> str:
     return reason
 
 
+# The question each message ends with, for whoever records the reply.
+QUESTIONS = {
+    CHECK_WATER: "fish gulping at surface?",
+    WATER_WATCH: "fish gulping at surface?",
+    AMBER_WATER: "fish gulping at surface?",
+    AMBER_BIO: "any dead fish or fish not eating?",
+    RED_BIO: "can an officer reach the farm today?",
+}
+
 ACTIONS = {
     GREEN: "No action.",
+    CHECK_WATER: "Check oxygen and look for gulping fish before anything else. Hold treatment.",
+    WATER_WATCH: "Watch the water. Re-test this evening and before dawn.",
     AMBER_WATER: "Aerate or exchange water. Re-test in 2 hours.",
     AMBER_BIO: "Inspect fish and feeding response. Hold treatment.",
     RED_BIO: "Collect fish and pond-water samples for Layer 2 (qPCR). Hold antibiotics pending result.",
@@ -195,22 +289,39 @@ def decide(
     water_reasons: list[str],
     water_explains: bool,
     driver: str | None,
+    persistent: bool = True,
+    water_missing: list[str] | None = None,
 ) -> Alert:
     """Combine the acoustic and water evidence into one decision.
 
     Order matters. Water is resolved first, because a hypoxic pond needs an
     aerator within the hour and sending its farmer to collect laboratory
     samples instead would be a dangerous error. Only a pond whose water is
-    sound and whose sound has changed anyway becomes a biological question.
+    sound and whose sound has changed anyway becomes a biological question,
+    and only once the change has been heard more than once (`persistent`).
     """
-    reasons: list[str] = []
+    missing = list(water_missing or [])
+    oxygen_unknown = water_status == "unknown" or "oxygen" in missing
+
+    def make(key: str, reasons: list[str], urgent: bool = False) -> Alert:
+        return Alert(
+            pond_id=pond_id, day=day, hour=hour,
+            level=AMBER_WATER if key == WATER_WATCH else key,
+            score=deviation_score, reasons=reasons, driver=driver,
+            action=ACTIONS[key], question=QUESTIONS.get(key),
+            urgent=urgent, unmeasured=missing,
+        )
 
     if water_status == "alarm":
-        return Alert(
-            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
-            score=deviation_score, reasons=list(water_reasons), driver=driver,
-            action=ACTIONS[AMBER_WATER],
-            question="fish gulping at surface?",
+        return make(AMBER_WATER, list(water_reasons), urgent=True)
+
+    if acoustic_flag and oxygen_unknown:
+        # It may be suffocating and it may be sick, and nothing here can tell
+        # which. Say that, and send the farmer to the water first: that is the
+        # cheaper mistake. Sent on one recording for the same reason.
+        return make(
+            CHECK_WATER, ["dissolved oxygen not measured"] + list(water_reasons),
+            urgent=True,
         )
 
     if acoustic_flag and water_explains:
@@ -218,65 +329,47 @@ def decide(
         # water event and say so, rather than spending the farmer's trust on
         # a disease alert that the meter already explains.
         reasons = list(water_reasons) + ["acoustic change consistent with water conditions"]
-        return Alert(
-            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
-            score=deviation_score, reasons=reasons, driver=driver,
-            action=ACTIONS[AMBER_WATER],
-            question="fish gulping at surface?",
-        )
+        return make(AMBER_WATER, reasons, urgent=True)
 
-    if acoustic_flag and sustained_days >= 3:
+    if acoustic_flag and persistent:
+        red = sustained_days >= 3
         reasons = [
-            f"acoustic deviation {deviation_score:.1f} sigma sustained {sustained_days} days",
-            "water quality within range",
+            f"acoustic deviation {deviation_score:.1f} sigma"
+            + (f" sustained {sustained_days} days" if red else ""),
+            "water quality within range"
+            + (f" (not measured: {', '.join(missing)})" if missing else ""),
         ]
         if driver:
             reasons.append(f"largest change in {driver}")
-        return Alert(
-            pond_id=pond_id, day=day, hour=hour, level=RED_BIO,
-            score=deviation_score, reasons=reasons, driver=driver,
-            action=ACTIONS[RED_BIO],
-            question="can an officer reach the farm today?",
-        )
-
-    if acoustic_flag:
-        reasons = [
-            f"acoustic deviation {deviation_score:.1f} sigma",
-            "water quality within range",
-        ]
-        if driver:
-            reasons.append(f"largest change in {driver}")
-        return Alert(
-            pond_id=pond_id, day=day, hour=hour, level=AMBER_BIO,
-            score=deviation_score, reasons=reasons, driver=driver,
-            action=ACTIONS[AMBER_BIO],
-            question="any dead fish or fish not eating?",
-        )
+        return make(RED_BIO if red else AMBER_BIO, reasons)
 
     if water_status == "watch":
-        return Alert(
-            pond_id=pond_id, day=day, hour=hour, level=AMBER_WATER,
-            score=deviation_score, reasons=list(water_reasons), driver=driver,
-            action=ACTIONS[AMBER_WATER],
-            question=None,
-        )
+        return make(WATER_WATCH, list(water_reasons))
 
-    return Alert(
-        pond_id=pond_id, day=day, hour=hour, level=GREEN,
-        score=deviation_score, reasons=[], driver=driver,
-        action=ACTIONS[GREEN], question=None,
-    )
+    green = make(GREEN, [])
+    if acoustic_flag:
+        green.reasons.append("one unusual recording - waiting for a second before alerting")
+        green.action = "No action yet. Listening again."
+    if oxygen_unknown:
+        green.reasons.append("dissolved oxygen not measured")
+        green.action = "No change heard. Oxygen is not being measured - check the probe."
+    return green
 
 
 def render(alert: Alert, lang: str = "en", days: int = 0) -> str:
     """Render an alert as an SMS body. Returns '' for green."""
     if alert.level == GREEN:
         return ""
-    template = MESSAGES[alert.level].get(lang, MESSAGES[alert.level]["en"])
+    messages = MESSAGES[alert.message_key]
+    if lang not in messages:
+        lang = "en"
     reasons = [localise_reason(r, lang) for r in alert.reasons[:2]]
     why = "; ".join(reasons) if reasons else "sensor reading"
-    text = template.format(pond=alert.pond_id, why=why, days=max(days, 1))
-    return text
+    clause = "no_ammonia" if "ammonia" in alert.unmeasured else "full"
+    return messages[lang].format(
+        pond=alert.pond_id, why=why, days=max(days, 1),
+        water=WATER_CLAUSE[clause][lang],
+    )
 
 
 # The GSM 7-bit default alphabet. Anything outside it pushes the whole message

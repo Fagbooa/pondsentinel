@@ -24,6 +24,10 @@ from dataclasses import dataclass, asdict
 import numpy as np
 from scipy import signal
 
+# numpy 2 renamed trapz to trapezoid and later removed the old name. A node
+# image and a laptop will not always carry the same numpy, so accept either.
+_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 # Analysis bands, in Hz. Chosen for shallow earthen catfish ponds with
 # paddle/splash aeration, not for marine net pens.
 BANDS = {
@@ -31,6 +35,8 @@ BANDS = {
     "b_motion": (300.0, 1200.0),    # body and fin movement, surface breaking
     "b_transient": (1200.0, 3500.0),  # feeding clicks, gulping, sharp knocks
 }
+
+SILENCE = 8 / 32768   # peak to peak, a few steps of 16-bit audio
 
 FEATURE_NAMES = [
     "rms_db",
@@ -102,7 +108,7 @@ def _band_power(freqs: np.ndarray, psd: np.ndarray, lo: float, hi: float) -> flo
     sel = (freqs >= lo) & (freqs < hi)
     if not sel.any():
         return 1e-12
-    return float(np.trapezoid(psd[sel], freqs[sel])) + 1e-12
+    return float(_trapezoid(psd[sel], freqs[sel])) + 1e-12
 
 
 def _to_db(power: float) -> float:
@@ -163,6 +169,13 @@ def extract(x: np.ndarray, sr: int) -> FeatureVector:
     x = np.asarray(x, dtype=np.float64)
     if x.size < sr:  # under one second is not worth scoring
         raise ValueError("recording too short: need at least 1 second")
+    if not np.isfinite(x).all():
+        raise ValueError("recording contains invalid samples")
+    # A dead hydrophone or a cut cable sounds like a perfectly still pond, and
+    # would be scored as the worst decline ever heard. No real pond is silent
+    # at the resolution of 16-bit audio, so refuse it rather than score it.
+    if float(np.ptp(x)) < SILENCE:
+        raise ValueError("recording is silent: check the hydrophone and its cable")
 
     # Remove DC and very low frequency hydrophone cable rumble.
     sos_hp = signal.butter(2, 40.0, btype="highpass", fs=sr, output="sos")

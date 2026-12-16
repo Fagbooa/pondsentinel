@@ -1,0 +1,3650 @@
+{
+  "warning": "SIMULATED INPUT. Spread across seeds is the generator's noise, not the variation of real ponds. These are not field error rates.",
+  "scenario": {
+    "learning_days": 8,
+    "oxygen_crash_day": 9,
+    "decline_days": [
+      13,
+      18
+    ],
+    "unaided_notice_day": 18,
+    "demo_seed": 20261217
+  },
+  "aggregate": {
+    "seeds": 200,
+    "seeds_with_a_false_bio_alert": 12,
+    "false_bio_alerts_total": 18,
+    "healthy_days_monitored_per_seed": 5,
+    "crash_classified_as_water": 200,
+    "crash_heard_acoustically": 133,
+    "declines_missed_entirely": 0,
+    "declines_caught_before_notice_day": 200,
+    "first_bio_alert_day_min": 13,
+    "first_bio_alert_day_median": 15.0,
+    "first_bio_alert_day_max": 17,
+    "first_bio_alert_day_counts": {
+      "13": 11,
+      "14": 55,
+      "15": 87,
+      "16": 35,
+      "17": 12
+    },
+    "never_reached_red": 1,
+    "sms_sent_median": 7.0
+  },
+  "healthy_control_aggregate": {
+    "seeds": 200,
+    "monitored_days_per_seed": 52,
+    "seeds_with_a_false_bio_alert": 50,
+    "seeds_with_a_false_bio_alert_by_day_20": 25,
+    "seeds_with_a_false_red_alert": 10,
+    "false_bio_alerts_total": 81,
+    "false_bio_sms_total": 77,
+    "false_bio_sms_per_pond_per_30_days": 0.22,
+    "false_bio_sms_worst_seed": 5
+  },
+  "runs": [
+    {
+      "seed": 20261217,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 0,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 1,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 2,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 3,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 4,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 5,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 6,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 7,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 8,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 9,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 10,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 11,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 12,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 13,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 14,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 15,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 16,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 17,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 18,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": null,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 3
+    },
+    {
+      "seed": 19,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 20,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 14,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 21,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 22,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 23,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 24,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 25,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 19,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 26,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 27,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 28,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 29,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 30,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 31,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 32,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 33,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 34,
+      "false_bio_alerts_healthy_days": 3,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 13,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 11
+    },
+    {
+      "seed": 35,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 36,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 37,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 38,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 39,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 40,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 41,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 42,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 43,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 44,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 45,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 46,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 47,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 10
+    },
+    {
+      "seed": 48,
+      "false_bio_alerts_healthy_days": 2,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 9
+    },
+    {
+      "seed": 49,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 50,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 51,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 52,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 53,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 54,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 55,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 56,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 57,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 58,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 59,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 60,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 61,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 62,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 63,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 64,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 65,
+      "false_bio_alerts_healthy_days": 2,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 66,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 67,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 68,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 69,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 70,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 71,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 72,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 73,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 74,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 75,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 76,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 77,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 9
+    },
+    {
+      "seed": 78,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 79,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 80,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 10
+    },
+    {
+      "seed": 81,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 82,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 83,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 84,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 85,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 86,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 87,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 88,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 89,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 90,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 91,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 92,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 93,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 94,
+      "false_bio_alerts_healthy_days": 2,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 10
+    },
+    {
+      "seed": 95,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 14,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 10
+    },
+    {
+      "seed": 96,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 97,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 98,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 99,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 100,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 101,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 102,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 103,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 104,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 105,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 106,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 107,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 108,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 9
+    },
+    {
+      "seed": 109,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 110,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 111,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 112,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 113,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 114,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 115,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 116,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 117,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 118,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 119,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 120,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 121,
+      "false_bio_alerts_healthy_days": 2,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 9
+    },
+    {
+      "seed": 122,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 123,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 124,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 125,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 13,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 126,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 13,
+      "lead_days": 5,
+      "first_red_alert_day": 13,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 10
+    },
+    {
+      "seed": 127,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 128,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 129,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 14,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 130,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 131,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 132,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 133,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 134,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 135,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 136,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 137,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 138,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 139,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 140,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 141,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 142,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 143,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 144,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 145,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 146,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 147,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 148,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 149,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 150,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 151,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 4
+    },
+    {
+      "seed": 152,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 153,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 154,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 155,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 156,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 157,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 158,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 159,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 160,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 161,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 162,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 163,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 164,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 165,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 166,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 167,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 168,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 169,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 170,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 171,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 172,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 173,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 174,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 175,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 176,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 177,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 178,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 179,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 180,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 181,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 182,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 19,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 183,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 184,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 185,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 186,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 17,
+      "lead_days": 1,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 5
+    },
+    {
+      "seed": 187,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 188,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 189,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 190,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 191,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 192,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 193,
+      "false_bio_alerts_healthy_days": 1,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 9
+    },
+    {
+      "seed": 194,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 195,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 15,
+      "lead_days": 3,
+      "first_red_alert_day": 16,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 7
+    },
+    {
+      "seed": 196,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 14,
+      "lead_days": 4,
+      "first_red_alert_day": 15,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": true,
+      "decline_missed": false,
+      "sms_sent": 8
+    },
+    {
+      "seed": 197,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 18,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    },
+    {
+      "seed": 198,
+      "false_bio_alerts_healthy_days": 0,
+      "first_bio_alert_day": 16,
+      "lead_days": 2,
+      "first_red_alert_day": 17,
+      "crash_classified_as_water": true,
+      "crash_heard_acoustically": false,
+      "decline_missed": false,
+      "sms_sent": 6
+    }
+  ],
+  "healthy_control_runs": [
+    {
+      "seed": 20261217,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 58
+    },
+    {
+      "seed": 0,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 1,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 2,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 3,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 4,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 5,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 6,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 7,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 8,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 9,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 10,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 11,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 12,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 13,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 14,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 15,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 16,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 17,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 18,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 19,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 20,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 21,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 22,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 23,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 26
+    },
+    {
+      "seed": 24,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 25,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 12
+    },
+    {
+      "seed": 26,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 27,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 28,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 29,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 21
+    },
+    {
+      "seed": 30,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 31,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 32,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 33,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 34,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 35,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 46
+    },
+    {
+      "seed": 36,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 37,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 38,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 39,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 40,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 41,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 42,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 43,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 44,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 45,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 50
+    },
+    {
+      "seed": 46,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 47,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 48,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 49,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 50,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 51,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 52,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 53,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 54,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 55,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 56,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 57,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 58,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 15
+    },
+    {
+      "seed": 59,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 60,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 61,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 42
+    },
+    {
+      "seed": 62,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 63,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 64,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 65,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 66,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 67,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 68,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 69,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 22
+    },
+    {
+      "seed": 70,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 71,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 72,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 73,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 74,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 26
+    },
+    {
+      "seed": 75,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 76,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 77,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 78,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 79,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 80,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 81,
+      "false_bio_alerts": 3,
+      "false_bio_sms": 3,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 14
+    },
+    {
+      "seed": 82,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 83,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 23
+    },
+    {
+      "seed": 84,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 85,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 23
+    },
+    {
+      "seed": 86,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 87,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 88,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 89,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 90,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 91,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 92,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 93,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 13
+    },
+    {
+      "seed": 94,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 15
+    },
+    {
+      "seed": 95,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 96,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 8
+    },
+    {
+      "seed": 97,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 48
+    },
+    {
+      "seed": 98,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 99,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 100,
+      "false_bio_alerts": 3,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 10
+    },
+    {
+      "seed": 101,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 58
+    },
+    {
+      "seed": 102,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 103,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 104,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 105,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 106,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 107,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 108,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 109,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 110,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 111,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 112,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 113,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 114,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 115,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 52
+    },
+    {
+      "seed": 116,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 117,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 118,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 119,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 11
+    },
+    {
+      "seed": 120,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 121,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 53
+    },
+    {
+      "seed": 122,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 123,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 124,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 53
+    },
+    {
+      "seed": 125,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 126,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 127,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 128,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 37
+    },
+    {
+      "seed": 129,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 130,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 131,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 132,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 133,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 134,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 135,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 10
+    },
+    {
+      "seed": 136,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 137,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 138,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 139,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 140,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 12
+    },
+    {
+      "seed": 141,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 41
+    },
+    {
+      "seed": 142,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 143,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 144,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 40
+    },
+    {
+      "seed": 145,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 16
+    },
+    {
+      "seed": 146,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 147,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 51
+    },
+    {
+      "seed": 148,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 149,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 150,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 22
+    },
+    {
+      "seed": 151,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 152,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 16
+    },
+    {
+      "seed": 153,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 59
+    },
+    {
+      "seed": 154,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 50
+    },
+    {
+      "seed": 155,
+      "false_bio_alerts": 5,
+      "false_bio_sms": 5,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 156,
+      "false_bio_alerts": 3,
+      "false_bio_sms": 3,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 8
+    },
+    {
+      "seed": 157,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 158,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 159,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 160,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 161,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 162,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 163,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 20
+    },
+    {
+      "seed": 164,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 30
+    },
+    {
+      "seed": 165,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 19
+    },
+    {
+      "seed": 166,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 46
+    },
+    {
+      "seed": 167,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 49
+    },
+    {
+      "seed": 168,
+      "false_bio_alerts": 6,
+      "false_bio_sms": 5,
+      "false_red_alerts": 2,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 169,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 170,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 171,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 172,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 173,
+      "false_bio_alerts": 2,
+      "false_bio_sms": 2,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 9
+    },
+    {
+      "seed": 174,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 175,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 15
+    },
+    {
+      "seed": 176,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 177,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 178,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 179,
+      "false_bio_alerts": 4,
+      "false_bio_sms": 4,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 13
+    },
+    {
+      "seed": 180,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 181,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 182,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 183,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 184,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 185,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 186,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 187,
+      "false_bio_alerts": 3,
+      "false_bio_sms": 3,
+      "false_red_alerts": 1,
+      "first_false_bio_alert_day": 10
+    },
+    {
+      "seed": 188,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 189,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 190,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 191,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 192,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 193,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 194,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 195,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 196,
+      "false_bio_alerts": 1,
+      "false_bio_sms": 1,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": 18
+    },
+    {
+      "seed": 197,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    },
+    {
+      "seed": 198,
+      "false_bio_alerts": 0,
+      "false_bio_sms": 0,
+      "false_red_alerts": 0,
+      "first_false_bio_alert_day": null
+    }
+  ]
+}

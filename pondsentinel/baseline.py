@@ -124,13 +124,17 @@ def score(baseline: PondBaseline, fv: FeatureVector, hour: int) -> Deviation:
 
 
 def persistence(scores: list[float], threshold: float, need: int) -> bool:
-    """True when the recent record shows a sustained excursion.
+    """True when at least `need` recordings in the window passed are flagged.
 
-    Single-recording alerts are not sent. A passing boat, one heavy rain, a
-    net haul - all produce one bad window. Disease progresses, so the signal
-    that matters is the one still there tomorrow. This is the main reason a
-    farmer will keep trusting the system in month six.
+    The caller passes the scores from the last day (pipeline.SUSTAIN_WINDOW_HOURS).
+    A single unusual recording never raises a biological alert. A passing
+    boat, one heavy rain, a net haul - all produce one bad window. Disease
+    progresses, so the signal that matters is the one still there later.
+
+    The flagged recordings need not be adjacent: a sick pond can look ordinary
+    at 03:00, when a healthy pond is quiet too, and that must not reset it.
+
+    Water alarms do not pass through here. Suffocation does not wait for a
+    second recording.
     """
-    if len(scores) < need:
-        return False
-    return sum(1 for s in scores[-need:] if s >= threshold) >= need
+    return sum(1 for s in scores if s >= threshold) >= need

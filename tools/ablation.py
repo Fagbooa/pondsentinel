@@ -52,6 +52,7 @@ def run(gate_on: bool, seed: int = 20261217) -> list[dict]:
                 "t": sd.day + hour / 24.0,
                 "score": round(obs.deviation.score, 3),
                 "level": obs.alert.level,
+                "notify": obs.notify,
                 "do": round(reading.do_mg_l, 2),
                 "note": sd.note,
                 "driver": obs.alert.driver,
