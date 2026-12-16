@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pondsentinel"
+description = "Farmer-owned open early warning for fish disease: pond acoustics and water chemistry, screened on the farm."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.6"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pondsentinel = "pondsentinel.cli:main"
+
+[tool.setuptools]
+packages = ["pondsentinel"]
+
+[tool.setuptools.package-data]
+pondsentinel = ["web/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pondsentinel.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -3,3 +3,10 @@ __pycache__/
 .venv/
 .DS_Store
 data/field/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Local databases and kept recordings: farmers' data, never committed.
+data/*.db*
+data/*-recordings/
