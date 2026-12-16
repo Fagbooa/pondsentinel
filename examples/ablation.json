@@ -1,0 +1,1712 @@
+{
+  "warning": "SIMULATED INPUT. See pondsentinel/simulate.py for what this does and does not show.",
+  "scenario": {
+    "learning_days": 8,
+    "oxygen_crash_day": 9,
+    "decline_days": [
+      13,
+      18
+    ],
+    "unaided_notice_day": 18
+  },
+  "with_water_gate": {
+    "rows": [
+      {
+        "day": 0,
+        "hour": 3,
+        "t": 0.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.08,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 9,
+        "t": 0.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.03,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 15,
+        "t": 0.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.58,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 21,
+        "t": 0.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.39,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 3,
+        "t": 1.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.48,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 9,
+        "t": 1.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.32,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 15,
+        "t": 1.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.39,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 21,
+        "t": 1.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.45,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 3,
+        "t": 2.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.14,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 9,
+        "t": 2.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.41,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 15,
+        "t": 2.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.37,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 21,
+        "t": 2.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.99,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 3,
+        "t": 3.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.32,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 9,
+        "t": 3.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.97,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 15,
+        "t": 3.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.97,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 21,
+        "t": 3.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.16,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 3,
+        "t": 4.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 3.82,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 9,
+        "t": 4.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.91,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 15,
+        "t": 4.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.4,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 21,
+        "t": 4.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.63,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 3,
+        "t": 5.125,
+        "score": 0.405,
+        "level": "green",
+        "do": 4.67,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 9,
+        "t": 5.375,
+        "score": 0.748,
+        "level": "green",
+        "do": 5.59,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 15,
+        "t": 5.625,
+        "score": 0.228,
+        "level": "green",
+        "do": 7.34,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 21,
+        "t": 5.875,
+        "score": 0.528,
+        "level": "green",
+        "do": 5.4,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 3,
+        "t": 6.125,
+        "score": 0.819,
+        "level": "green",
+        "do": 4.24,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 9,
+        "t": 6.375,
+        "score": 0.602,
+        "level": "green",
+        "do": 6.11,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 15,
+        "t": 6.625,
+        "score": 0.785,
+        "level": "green",
+        "do": 7.14,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 21,
+        "t": 6.875,
+        "score": 0.442,
+        "level": "green",
+        "do": 5.66,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 3,
+        "t": 7.125,
+        "score": 0.312,
+        "level": "green",
+        "do": 4.58,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 9,
+        "t": 7.375,
+        "score": 2.801,
+        "level": "green",
+        "do": 5.61,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 15,
+        "t": 7.625,
+        "score": 1.46,
+        "level": "green",
+        "do": 7.01,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 21,
+        "t": 7.875,
+        "score": 0.098,
+        "level": "green",
+        "do": 4.94,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 8,
+        "hour": 3,
+        "t": 8.125,
+        "score": 1.428,
+        "level": "green",
+        "do": 3.68,
+        "note": "",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 8,
+        "hour": 9,
+        "t": 8.375,
+        "score": 0.75,
+        "level": "green",
+        "do": 6.29,
+        "note": "",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 8,
+        "hour": 15,
+        "t": 8.625,
+        "score": 0.671,
+        "level": "green",
+        "do": 7.55,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 8,
+        "hour": 21,
+        "t": 8.875,
+        "score": 0.571,
+        "level": "green",
+        "do": 5.67,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 9,
+        "hour": 3,
+        "t": 9.125,
+        "score": 2.609,
+        "level": "amber_water",
+        "do": 1.2,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 9,
+        "hour": 9,
+        "t": 9.375,
+        "score": 0.132,
+        "level": "green",
+        "do": 6.0,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": null
+      },
+      {
+        "day": 9,
+        "hour": 15,
+        "t": 9.625,
+        "score": 1.215,
+        "level": "green",
+        "do": 7.26,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "spectral_centroid"
+      },
+      {
+        "day": 9,
+        "hour": 21,
+        "t": 9.875,
+        "score": 1.331,
+        "level": "green",
+        "do": 5.58,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 10,
+        "hour": 3,
+        "t": 10.125,
+        "score": 0.509,
+        "level": "green",
+        "do": 4.7,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 10,
+        "hour": 9,
+        "t": 10.375,
+        "score": 0.431,
+        "level": "green",
+        "do": 6.38,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 10,
+        "hour": 15,
+        "t": 10.625,
+        "score": 1.208,
+        "level": "green",
+        "do": 7.53,
+        "note": "",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 10,
+        "hour": 21,
+        "t": 10.875,
+        "score": 0.576,
+        "level": "green",
+        "do": 5.48,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 3,
+        "t": 11.125,
+        "score": 0.625,
+        "level": "green",
+        "do": 4.87,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 9,
+        "t": 11.375,
+        "score": 0.708,
+        "level": "green",
+        "do": 5.79,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 15,
+        "t": 11.625,
+        "score": 0.555,
+        "level": "green",
+        "do": 7.44,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 21,
+        "t": 11.875,
+        "score": 1.933,
+        "level": "green",
+        "do": 5.12,
+        "note": "",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 12,
+        "hour": 3,
+        "t": 12.125,
+        "score": 0.165,
+        "level": "green",
+        "do": 4.35,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 12,
+        "hour": 9,
+        "t": 12.375,
+        "score": 0.377,
+        "level": "green",
+        "do": 5.78,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 12,
+        "hour": 15,
+        "t": 12.625,
+        "score": 1.125,
+        "level": "green",
+        "do": 7.16,
+        "note": "",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 12,
+        "hour": 21,
+        "t": 12.875,
+        "score": 0.411,
+        "level": "green",
+        "do": 5.31,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 13,
+        "hour": 3,
+        "t": 13.125,
+        "score": 2.171,
+        "level": "green",
+        "do": 4.01,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 13,
+        "hour": 9,
+        "t": 13.375,
+        "score": 2.483,
+        "level": "green",
+        "do": 6.41,
+        "note": "simulated feeding decline, water normal",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 13,
+        "hour": 15,
+        "t": 13.625,
+        "score": 1.22,
+        "level": "green",
+        "do": 7.91,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 13,
+        "hour": 21,
+        "t": 13.875,
+        "score": 0.676,
+        "level": "green",
+        "do": 5.44,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 14,
+        "hour": 3,
+        "t": 14.125,
+        "score": 1.979,
+        "level": "green",
+        "do": 4.21,
+        "note": "simulated feeding decline, water normal",
+        "driver": "activity_duty"
+      },
+      {
+        "day": 14,
+        "hour": 9,
+        "t": 14.375,
+        "score": 0.493,
+        "level": "green",
+        "do": 6.11,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 14,
+        "hour": 15,
+        "t": 14.625,
+        "score": 1.912,
+        "level": "green",
+        "do": 7.63,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 14,
+        "hour": 21,
+        "t": 14.875,
+        "score": 0.207,
+        "level": "green",
+        "do": 5.13,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 15,
+        "hour": 3,
+        "t": 15.125,
+        "score": 1.882,
+        "level": "green",
+        "do": 4.38,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 15,
+        "hour": 9,
+        "t": 15.375,
+        "score": 1.498,
+        "level": "green",
+        "do": 6.02,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 15,
+        "hour": 15,
+        "t": 15.625,
+        "score": 0.717,
+        "level": "green",
+        "do": 7.14,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 15,
+        "hour": 21,
+        "t": 15.875,
+        "score": 1.733,
+        "level": "green",
+        "do": 4.57,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 3,
+        "t": 16.125,
+        "score": 1.108,
+        "level": "green",
+        "do": 4.0,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 9,
+        "t": 16.375,
+        "score": 4.076,
+        "level": "amber_bio",
+        "do": 6.5,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 15,
+        "t": 16.625,
+        "score": 4.115,
+        "level": "amber_bio",
+        "do": 7.8,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 21,
+        "t": 16.875,
+        "score": 2.579,
+        "level": "amber_bio",
+        "do": 5.15,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 17,
+        "hour": 3,
+        "t": 17.125,
+        "score": 1.091,
+        "level": "green",
+        "do": 4.4,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 17,
+        "hour": 9,
+        "t": 17.375,
+        "score": 4.196,
+        "level": "amber_bio",
+        "do": 5.81,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 17,
+        "hour": 15,
+        "t": 17.625,
+        "score": 4.114,
+        "level": "amber_bio",
+        "do": 7.48,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 17,
+        "hour": 21,
+        "t": 17.875,
+        "score": 2.653,
+        "level": "amber_bio",
+        "do": 5.38,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 18,
+        "hour": 3,
+        "t": 18.125,
+        "score": 1.066,
+        "level": "green",
+        "do": 3.94,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 9,
+        "t": 18.375,
+        "score": 4.233,
+        "level": "red_bio",
+        "do": 5.55,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 15,
+        "t": 18.625,
+        "score": 4.007,
+        "level": "red_bio",
+        "do": 7.94,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 21,
+        "t": 18.875,
+        "score": 3.153,
+        "level": "red_bio",
+        "do": 5.28,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 19,
+        "hour": 3,
+        "t": 19.125,
+        "score": 1.001,
+        "level": "green",
+        "do": 4.68,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 9,
+        "t": 19.375,
+        "score": 2.604,
+        "level": "red_bio",
+        "do": 6.18,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 15,
+        "t": 19.625,
+        "score": 2.921,
+        "level": "red_bio",
+        "do": 7.35,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 21,
+        "t": 19.875,
+        "score": 2.421,
+        "level": "green",
+        "do": 5.61,
+        "note": "simulated established outbreak",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 20,
+        "hour": 3,
+        "t": 20.125,
+        "score": 0.984,
+        "level": "green",
+        "do": 3.7,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 9,
+        "t": 20.375,
+        "score": 3.456,
+        "level": "red_bio",
+        "do": 5.51,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 15,
+        "t": 20.625,
+        "score": 3.511,
+        "level": "red_bio",
+        "do": 7.94,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 21,
+        "t": 20.875,
+        "score": 2.793,
+        "level": "red_bio",
+        "do": 5.32,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      }
+    ],
+    "summary": {
+      "bio_alerts": 14,
+      "false_bio_alerts_healthy_period": 0,
+      "first_bio_alert_day": 16,
+      "water_alerts": 1
+    }
+  },
+  "without_water_gate": {
+    "rows": [
+      {
+        "day": 0,
+        "hour": 3,
+        "t": 0.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.08,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 9,
+        "t": 0.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.03,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 15,
+        "t": 0.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.58,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 0,
+        "hour": 21,
+        "t": 0.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.39,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 3,
+        "t": 1.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.48,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 9,
+        "t": 1.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.32,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 15,
+        "t": 1.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.39,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 1,
+        "hour": 21,
+        "t": 1.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.45,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 3,
+        "t": 2.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.14,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 9,
+        "t": 2.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.41,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 15,
+        "t": 2.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.37,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 2,
+        "hour": 21,
+        "t": 2.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.99,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 3,
+        "t": 3.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 4.32,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 9,
+        "t": 3.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.97,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 15,
+        "t": 3.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 6.97,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 3,
+        "hour": 21,
+        "t": 3.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.16,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 3,
+        "t": 4.125,
+        "score": 0.0,
+        "level": "green",
+        "do": 3.82,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 9,
+        "t": 4.375,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.91,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 15,
+        "t": 4.625,
+        "score": 0.0,
+        "level": "green",
+        "do": 7.4,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 4,
+        "hour": 21,
+        "t": 4.875,
+        "score": 0.0,
+        "level": "green",
+        "do": 5.63,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 3,
+        "t": 5.125,
+        "score": 0.405,
+        "level": "green",
+        "do": 4.67,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 9,
+        "t": 5.375,
+        "score": 0.748,
+        "level": "green",
+        "do": 5.59,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 15,
+        "t": 5.625,
+        "score": 0.228,
+        "level": "green",
+        "do": 7.34,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 5,
+        "hour": 21,
+        "t": 5.875,
+        "score": 0.528,
+        "level": "green",
+        "do": 5.4,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 3,
+        "t": 6.125,
+        "score": 0.819,
+        "level": "green",
+        "do": 4.24,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 9,
+        "t": 6.375,
+        "score": 0.602,
+        "level": "green",
+        "do": 6.11,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 15,
+        "t": 6.625,
+        "score": 0.785,
+        "level": "green",
+        "do": 7.14,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 6,
+        "hour": 21,
+        "t": 6.875,
+        "score": 0.442,
+        "level": "green",
+        "do": 5.66,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 3,
+        "t": 7.125,
+        "score": 0.312,
+        "level": "green",
+        "do": 4.58,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 9,
+        "t": 7.375,
+        "score": 2.801,
+        "level": "green",
+        "do": 5.61,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 15,
+        "t": 7.625,
+        "score": 1.46,
+        "level": "green",
+        "do": 7.01,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 7,
+        "hour": 21,
+        "t": 7.875,
+        "score": 0.098,
+        "level": "green",
+        "do": 4.94,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 8,
+        "hour": 3,
+        "t": 8.125,
+        "score": 1.428,
+        "level": "green",
+        "do": 3.68,
+        "note": "",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 8,
+        "hour": 9,
+        "t": 8.375,
+        "score": 0.75,
+        "level": "green",
+        "do": 6.29,
+        "note": "",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 8,
+        "hour": 15,
+        "t": 8.625,
+        "score": 0.671,
+        "level": "green",
+        "do": 7.55,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 8,
+        "hour": 21,
+        "t": 8.875,
+        "score": 0.571,
+        "level": "green",
+        "do": 5.67,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 9,
+        "hour": 3,
+        "t": 9.125,
+        "score": 2.609,
+        "level": "amber_bio",
+        "do": 1.2,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 9,
+        "hour": 9,
+        "t": 9.375,
+        "score": 0.132,
+        "level": "green",
+        "do": 6.0,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": null
+      },
+      {
+        "day": 9,
+        "hour": 15,
+        "t": 9.625,
+        "score": 1.215,
+        "level": "green",
+        "do": 7.26,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "spectral_centroid"
+      },
+      {
+        "day": 9,
+        "hour": 21,
+        "t": 9.875,
+        "score": 1.331,
+        "level": "green",
+        "do": 5.58,
+        "note": "simulated dissolved-oxygen crash",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 10,
+        "hour": 3,
+        "t": 10.125,
+        "score": 0.509,
+        "level": "green",
+        "do": 4.7,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 10,
+        "hour": 9,
+        "t": 10.375,
+        "score": 0.431,
+        "level": "green",
+        "do": 6.38,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 10,
+        "hour": 15,
+        "t": 10.625,
+        "score": 1.208,
+        "level": "green",
+        "do": 7.53,
+        "note": "",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 10,
+        "hour": 21,
+        "t": 10.875,
+        "score": 0.576,
+        "level": "green",
+        "do": 5.48,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 3,
+        "t": 11.125,
+        "score": 0.625,
+        "level": "green",
+        "do": 4.87,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 9,
+        "t": 11.375,
+        "score": 0.708,
+        "level": "green",
+        "do": 5.79,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 15,
+        "t": 11.625,
+        "score": 0.555,
+        "level": "green",
+        "do": 7.44,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 11,
+        "hour": 21,
+        "t": 11.875,
+        "score": 1.933,
+        "level": "green",
+        "do": 5.12,
+        "note": "",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 12,
+        "hour": 3,
+        "t": 12.125,
+        "score": 0.165,
+        "level": "green",
+        "do": 4.35,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 12,
+        "hour": 9,
+        "t": 12.375,
+        "score": 0.377,
+        "level": "green",
+        "do": 5.78,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 12,
+        "hour": 15,
+        "t": 12.625,
+        "score": 1.125,
+        "level": "green",
+        "do": 7.16,
+        "note": "",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 12,
+        "hour": 21,
+        "t": 12.875,
+        "score": 0.411,
+        "level": "green",
+        "do": 5.31,
+        "note": "",
+        "driver": null
+      },
+      {
+        "day": 13,
+        "hour": 3,
+        "t": 13.125,
+        "score": 2.171,
+        "level": "green",
+        "do": 4.01,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 13,
+        "hour": 9,
+        "t": 13.375,
+        "score": 2.483,
+        "level": "green",
+        "do": 6.41,
+        "note": "simulated feeding decline, water normal",
+        "driver": "spectral_flatness"
+      },
+      {
+        "day": 13,
+        "hour": 15,
+        "t": 13.625,
+        "score": 1.22,
+        "level": "green",
+        "do": 7.91,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 13,
+        "hour": 21,
+        "t": 13.875,
+        "score": 0.676,
+        "level": "green",
+        "do": 5.44,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 14,
+        "hour": 3,
+        "t": 14.125,
+        "score": 1.979,
+        "level": "green",
+        "do": 4.21,
+        "note": "simulated feeding decline, water normal",
+        "driver": "activity_duty"
+      },
+      {
+        "day": 14,
+        "hour": 9,
+        "t": 14.375,
+        "score": 0.493,
+        "level": "green",
+        "do": 6.11,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 14,
+        "hour": 15,
+        "t": 14.625,
+        "score": 1.912,
+        "level": "green",
+        "do": 7.63,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 14,
+        "hour": 21,
+        "t": 14.875,
+        "score": 0.207,
+        "level": "green",
+        "do": 5.13,
+        "note": "simulated feeding decline, water normal",
+        "driver": null
+      },
+      {
+        "day": 15,
+        "hour": 3,
+        "t": 15.125,
+        "score": 1.882,
+        "level": "green",
+        "do": 4.38,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 15,
+        "hour": 9,
+        "t": 15.375,
+        "score": 1.498,
+        "level": "green",
+        "do": 6.02,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 15,
+        "hour": 15,
+        "t": 15.625,
+        "score": 0.717,
+        "level": "green",
+        "do": 7.14,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 15,
+        "hour": 21,
+        "t": 15.875,
+        "score": 1.733,
+        "level": "green",
+        "do": 4.57,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 3,
+        "t": 16.125,
+        "score": 1.108,
+        "level": "green",
+        "do": 4.0,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 9,
+        "t": 16.375,
+        "score": 4.076,
+        "level": "amber_bio",
+        "do": 6.5,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 15,
+        "t": 16.625,
+        "score": 4.115,
+        "level": "amber_bio",
+        "do": 7.8,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 16,
+        "hour": 21,
+        "t": 16.875,
+        "score": 2.579,
+        "level": "amber_bio",
+        "do": 5.15,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 17,
+        "hour": 3,
+        "t": 17.125,
+        "score": 1.091,
+        "level": "green",
+        "do": 4.4,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 17,
+        "hour": 9,
+        "t": 17.375,
+        "score": 4.196,
+        "level": "amber_bio",
+        "do": 5.81,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 17,
+        "hour": 15,
+        "t": 17.625,
+        "score": 4.114,
+        "level": "amber_bio",
+        "do": 7.48,
+        "note": "simulated feeding decline, water normal",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 17,
+        "hour": 21,
+        "t": 17.875,
+        "score": 2.653,
+        "level": "amber_bio",
+        "do": 5.38,
+        "note": "simulated feeding decline, water normal",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 18,
+        "hour": 3,
+        "t": 18.125,
+        "score": 1.066,
+        "level": "green",
+        "do": 3.94,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 9,
+        "t": 18.375,
+        "score": 4.233,
+        "level": "red_bio",
+        "do": 5.55,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 15,
+        "t": 18.625,
+        "score": 4.007,
+        "level": "red_bio",
+        "do": 7.94,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 18,
+        "hour": 21,
+        "t": 18.875,
+        "score": 3.153,
+        "level": "red_bio",
+        "do": 5.28,
+        "note": "simulated day a farmer would notice unaided",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 19,
+        "hour": 3,
+        "t": 19.125,
+        "score": 1.001,
+        "level": "green",
+        "do": 4.68,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 9,
+        "t": 19.375,
+        "score": 2.604,
+        "level": "red_bio",
+        "do": 6.18,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 15,
+        "t": 19.625,
+        "score": 2.921,
+        "level": "red_bio",
+        "do": 7.35,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 19,
+        "hour": 21,
+        "t": 19.875,
+        "score": 2.421,
+        "level": "green",
+        "do": 5.61,
+        "note": "simulated established outbreak",
+        "driver": "motion_ratio"
+      },
+      {
+        "day": 20,
+        "hour": 3,
+        "t": 20.125,
+        "score": 0.984,
+        "level": "green",
+        "do": 3.7,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 9,
+        "t": 20.375,
+        "score": 3.456,
+        "level": "red_bio",
+        "do": 5.51,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 15,
+        "t": 20.625,
+        "score": 3.511,
+        "level": "red_bio",
+        "do": 7.94,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      },
+      {
+        "day": 20,
+        "hour": 21,
+        "t": 20.875,
+        "score": 2.793,
+        "level": "red_bio",
+        "do": 5.32,
+        "note": "simulated established outbreak",
+        "driver": "transient_rate"
+      }
+    ],
+    "summary": {
+      "bio_alerts": 15,
+      "false_bio_alerts_healthy_period": 1,
+      "first_bio_alert_day": 9,
+      "water_alerts": 0
+    }
+  }
+}
